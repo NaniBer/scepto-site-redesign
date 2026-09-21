@@ -11,6 +11,23 @@ function localApiPlugin() {
   return {
     name: "local-api",
     configureServer(server) {
+      server.middlewares.use("/api/auth", (req, res, next) => {
+        if (req.method !== "POST") return next();
+        let body = "";
+        req.on("data", (chunk) => (body += chunk));
+        req.on("end", () => {
+          const auth = req.headers.authorization;
+          const token = auth && auth.startsWith("Bearer ") ? auth.slice(7) : null;
+          if (token === ADMIN_PASSWORD) {
+            res.setHeader("Content-Type", "application/json");
+            res.end(JSON.stringify({ valid: true }));
+          } else {
+            res.statusCode = 401;
+            res.end(JSON.stringify({ valid: false, error: "Invalid password" }));
+          }
+        });
+      });
+
       server.middlewares.use("/api/content", (req, res, next) => {
         if (req.method === "GET") {
           try {

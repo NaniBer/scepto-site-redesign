@@ -26,8 +26,19 @@ export default function Admin() {
     document.title = "Admin — Scepto Import PLC";
     const saved = sessionStorage.getItem("scepto_admin");
     if (saved) {
-      setAuthed(true);
-      setPassword(saved);
+      fetch("/api/auth", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${saved}` },
+      })
+        .then((r) => {
+          if (r.ok) {
+            setAuthed(true);
+            setPassword(saved);
+          } else {
+            sessionStorage.removeItem("scepto_admin");
+          }
+        })
+        .catch(() => sessionStorage.removeItem("scepto_admin"));
     }
   }, []);
 
@@ -48,11 +59,20 @@ export default function Admin() {
     if (authed && !data) loadData();
   }, [authed, data, loadData]);
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    if (password) {
+    if (!password) return;
+    setMsg(null);
+    try {
+      const resp = await fetch("/api/auth", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${password}` },
+      });
+      if (!resp.ok) throw new Error("Invalid password");
       sessionStorage.setItem("scepto_admin", password);
       setAuthed(true);
+    } catch (err) {
+      setMsg({ type: "error", text: "Invalid password" });
     }
   };
 
