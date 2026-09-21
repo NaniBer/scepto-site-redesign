@@ -1,7 +1,14 @@
-import { kv } from "@vercel/kv";
+import { Redis } from "@upstash/redis";
 
 const KEY = "scepto_content";
 const SEED_FILE = "public/content.json";
+
+const redis = process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
+  ? new Redis({
+      url: process.env.UPSTASH_REDIS_REST_URL,
+      token: process.env.UPSTASH_REDIS_REST_TOKEN,
+    })
+  : null;
 
 async function getSeedData() {
   const fs = await import("fs/promises");
@@ -15,10 +22,13 @@ async function getSeedData() {
 export default async function handler(req, res) {
   if (req.method === "GET") {
     try {
-      let data = await kv.get(KEY);
+      let data = null;
+      if (redis) {
+        data = await redis.get(KEY);
+      }
       if (!data) {
         data = await getSeedData();
-        await kv.set(KEY, data);
+        if (redis) await redis.set(KEY, data);
       }
       return res.status(200).json(data);
     } catch (err) {
@@ -41,8 +51,12 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Invalid body" });
     }
 
+    if (!redis) {
+      return res.status(500).json({ error: "Storage not configured — set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN" });
+    }
+
     try {
-      await kv.set(KEY, body);
+      await redis.set(KEY, body);
       return res.status(200).json({ success: true });
     } catch (err) {
       return res.status(500).json({ error: err.message });
