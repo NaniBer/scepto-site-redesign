@@ -205,7 +205,7 @@ export default function Home() {
   }));
 
   useEffect(() => {
-    document.title = "Scepto Import PLC — Power · Solar · Water · Ethiopia";
+    document.title = "Scepto Import PLC — Energy · Water · Electromechanical · Ethiopia";
   }, []);
 
   useEffect(() => {
@@ -229,7 +229,7 @@ export default function Home() {
                 className="font-display font-bold text-[clamp(2.6rem,6vw,4.3rem)] leading-[1.04] mt-6"
                 style={{ letterSpacing: "-0.02em" }}
               >
-                Powering Ethiopia <span className="text-volt">forward.</span>
+                Powering Progress. <span className="text-volt">Delivering Solutions.</span>
               </h1>
             </Reveal>
             <Reveal delay={140}>
@@ -264,12 +264,13 @@ export default function Home() {
                   key={s.src}
                   src={s.src}
                   alt={s.alt}
-                  className={`absolute inset-0 w-full h-full object-contain p-[10%] transition-opacity duration-[900ms] ease-out ${
+                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[900ms] ease-out ${
                     i === slide ? "opacity-100" : "opacity-0"
                   }`}
                 />
               ))}
-              <p className="absolute top-5 left-5 text-[10px] uppercase tracking-[0.14em] text-mist/80">
+              <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-bg/20 pointer-events-none" />
+              <p className="absolute top-5 left-5 text-[10px] uppercase tracking-[0.14em] text-ink/90 bg-bg/40 backdrop-blur-sm px-3 py-1.5 rounded-full">
                 {HERO_SLIDES[slide].alt}
               </p>
               <div className="absolute bottom-4 inset-x-0 flex justify-center gap-2">
@@ -345,7 +346,7 @@ export default function Home() {
             <SectionHead
               tone="light"
               eyebrow="What we do"
-              title="Power, solar & water — one supplier"
+              title="Energy, water & electromechanical — one supplier"
             />
             <Link to="/products" className="btn-ghost-light shrink-0">
               View all products →
@@ -398,7 +399,7 @@ export default function Home() {
           <Reveal delay={150}>
             <div className="relative rounded-2xl overflow-hidden border border-line zoom">
               <img
-                src="/images/misc/storefront.jpg"
+                src="/images/frontpage/IMG_1641.jpg"
                 alt="Scepto Import PLC showroom at Wollo Sefer, Addis Ababa"
                 className="object-cover w-full aspect-[4/3]"
               />

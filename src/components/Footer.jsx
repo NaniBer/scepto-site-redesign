@@ -49,7 +49,16 @@ export default function Footer() {
         <div className="md:col-span-4">
           <p className="eyebrow text-mist">Get in touch</p>
           <ul className="mt-5 space-y-3 text-sm font-light text-mist">
-            <li>{CONTACT.office}</li>
+            <li>
+              <a
+                href={CONTACT.mapLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-volt"
+              >
+                {CONTACT.office}
+              </a>
+            </li>
             <li>
               <a href={CONTACT.phoneHref} className="transition-colors hover:text-volt">
                 {CONTACT.phone}
@@ -60,7 +69,16 @@ export default function Footer() {
                 {CONTACT.email}
               </a>
             </li>
-            <li className="text-mist/70">Showroom — {CONTACT.showroom}</li>
+            <li className="text-mist/70">
+              <a
+                href={CONTACT.mapLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-volt transition-colors"
+              >
+                Showroom — {CONTACT.showroom}
+              </a>
+            </li>
           </ul>
         </div>
       </div>

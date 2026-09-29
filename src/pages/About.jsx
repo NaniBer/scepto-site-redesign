@@ -1,9 +1,46 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import CountUp from "../components/CountUp";
+import Magnetic from "../components/Magnetic";
 import Reveal from "../components/Reveal";
 import SectionHead from "../components/SectionHead";
 import { useContent } from "../data/ContentContext";
+
+function TrustedByC({ clients }) {
+  const { intro, outro, groups } = clients;
+  return (
+    <section className="bg-paper text-inklight border-t border-linelight py-20 md:py-28">
+      <div className="shell">
+        <SectionHead
+          tone="light"
+          eyebrow="Trusted across Ethiopia"
+          title="Organizations we serve"
+          sub={intro}
+        />
+        <div className="grid lg:grid-cols-5 gap-6 mt-10">
+          {groups.map((g, i) => (
+            <Reveal key={g.id} delay={i * 60} className="h-full">
+              <div className="flex flex-col h-full">
+                <div className="h-[2.5em] flex items-end mb-3 pb-2 border-b border-volt/30">
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-volt/80">
+                    {g.name}
+                  </p>
+                </div>
+                <ul className="space-y-2.5">
+                  {g.clients.map((c) => (
+                    <li key={c} className="text-sm font-semibold text-inklight leading-snug">
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function About() {
   const {
@@ -16,13 +53,15 @@ export default function About() {
     process: PROCESS,
     partners: PARTNERS,
     departments: DEPARTMENTS,
+    clients: CLIENTS,
   } = useContent();
+
   useEffect(() => {
     document.title = "About — Scepto Import PLC";
   }, []);
 
   const FACTS = [
-    { num: 10, label: " product lines" },
+    { num: 11, label: " product lines" },
     { num: (PARTNERS || []).length, label: " principal partners" },
     { num: (DEPARTMENTS || []).length, label: " departments" },
   ];
@@ -39,11 +78,11 @@ export default function About() {
               className="font-display font-bold text-[clamp(2.3rem,5vw,3.9rem)] leading-[1.06] text-ink max-w-3xl mt-5"
               style={{ letterSpacing: "-0.02em" }}
             >
-              Supplying power, solar and water across{" "}
-              <span className="text-volt">Ethiopia.</span>
+              Energy, water & electromechanical,{" "}
+              <span className="text-volt">done right.</span>
             </h1>
             <p className="text-lg font-light text-mist max-w-2xl mt-5">
-              {BLURB}
+              {ABOUT_PARAGRAPHS[0]}
             </p>
           </Reveal>
         </div>
@@ -72,11 +111,11 @@ export default function About() {
               A team that knows power, water and solar.
             </h2>
             <div className="mt-6 space-y-4">
-              {ABOUT_PARAGRAPHS.map((para) => (
-                <p key={para.slice(0, 24)} className="text-mist font-light leading-relaxed">
-                  {para}
-                </p>
-              ))}
+              <p className="text-mist font-light leading-relaxed">
+                From choosing the right solution to installation and after-sales
+                support, our team combines technical knowledge and practical
+                experience to help you get the most from your system.
+              </p>
               <p className="font-display font-semibold text-volt text-lg tracking-tight pt-2">
                 {ABOUT_MOTTO}
               </p>
@@ -122,27 +161,34 @@ export default function About() {
         </div>
       </section>
 
+      {CLIENTS && <TrustedByC clients={CLIENTS} />}
+
       <section className="bg-paper text-inklight border-t border-linelight py-20 md:py-24">
         <div className="shell">
           <SectionHead tone="light" eyebrow="03 — Process" title="How we work" />
-          <div className="relative grid lg:grid-cols-4 gap-8 mt-12">
-            <div
-              className="hidden lg:block absolute top-[26px] left-[10%] right-[10%] h-px bg-linelight"
-              aria-hidden="true"
-            />
-            {PROCESS.map((step, i) => (
-              <Reveal key={step.num} delay={i * 90} className="flex flex-col">
-                <div className="w-[52px] h-[52px] rounded-full bg-bg text-volt font-display font-bold text-lg flex items-center justify-center border border-line relative z-10">
-                  {step.num}
-                </div>
-                <h3 className="font-display font-semibold text-lg text-inklight mt-5">
-                  {step.title}
-                </h3>
-                <p className="text-sm font-light text-mistlight mt-1">
-                  {step.desc}
-                </p>
-              </Reveal>
-            ))}
+          <div className="relative mt-12">
+            <div className="absolute left-6 lg:left-1/2 top-0 bottom-0 w-px bg-linelight lg:-translate-x-1/2" aria-hidden="true" />
+            <div className="space-y-10">
+              {PROCESS.map((step, i) => (
+                <Reveal key={step.num} delay={i * 80}>
+                  <div className={`relative flex items-center gap-6 lg:gap-0 ${i % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"}`}>
+                    <div className="absolute left-6 lg:left-1/2 lg:-translate-x-1/2 w-4 h-4 rounded-full bg-volt border-4 border-paper z-10" />
+                    <div className={`pl-16 lg:pl-0 lg:w-1/2 ${i % 2 === 0 ? "lg:pr-16 lg:text-right" : "lg:pl-16"}`}>
+                      <div className="card-light p-5 rounded-xl relative overflow-hidden">
+                        <span className={`font-display font-bold text-3xl text-volt/30 absolute top-2 leading-none ${i % 2 === 0 ? "lg:left-3 left-3" : "right-3"}`}>{step.num}</span>
+                        <h3 className="font-display font-semibold text-lg text-inklight relative">
+                          {step.title}
+                        </h3>
+                        <p className="text-sm font-light text-mistlight mt-1 relative">
+                          {step.desc}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="hidden lg:block lg:w-1/2" />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -180,9 +226,6 @@ export default function About() {
                     <div className="mt-5 mt-auto pt-4 border-t border-linelight flex items-center justify-between">
                       <span className="text-xs uppercase tracking-[0.08em] text-mistlight">
                         {partner.origin}
-                      </span>
-                      <span className="text-xs font-light text-mistlight">
-                        {partner.status}
                       </span>
                     </div>
                   </div>
@@ -310,23 +353,18 @@ export default function About() {
                 </svg>
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-center">
                   <div
-                    className="w-32 h-32 md:w-40 md:h-40 rounded-full flex items-center justify-center shadow-2xl"
+                    className="w-44 h-44 md:w-56 md:h-56 rounded-full flex items-center justify-center shadow-2xl p-6 md:p-8"
                     style={{
                       background:
                         "linear-gradient(135deg, #f7b500 0%, #ffc21f 50%, #f7b500 100%)",
                       boxShadow: "0 0 40px rgba(247,181,0,0.3)",
                     }}
                   >
-                    <div>
-                      <img
-                        src="/images/scepto-logo.png"
-                        alt="Scepto Import PLC"
-                        className="h-10 md:h-12 w-auto mx-auto brightness-0 invert"
-                      />
-                      <p className="font-display font-bold text-xs md:text-sm text-inklight mt-2">
-                        Import PLC
-                      </p>
-                    </div>
+                    <img
+                      src="/images/scepto-logo.png"
+                      alt="Scepto Import PLC"
+                      className="w-full h-auto brightness-0 invert"
+                    />
                   </div>
                 </div>
                 {DEPARTMENTS.map((dept, i) => {
@@ -395,17 +433,21 @@ export default function About() {
             </h2>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <Link to="/contact" className="btn-navy">
-              Get a quote <span className="btn-arrow">→</span>
-            </Link>
-            <a
-              href={CONTACT.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline-navy"
-            >
-              WhatsApp us
-            </a>
+            <Magnetic>
+              <Link to="/contact" className="btn-navy">
+                Get a quote <span className="btn-arrow">→</span>
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href={CONTACT.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline-navy"
+              >
+                WhatsApp us
+              </a>
+            </Magnetic>
           </div>
         </div>
       </section>

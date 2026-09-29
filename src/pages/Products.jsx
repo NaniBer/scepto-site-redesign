@@ -13,10 +13,11 @@ function Editorial({ products: PRODUCTS, contact: CONTACT }) {
     "04": "Clean backup for banking, IT and industry",
     "05": "Duty-ready cooling for rooms that never sleep",
     "06": "Prime or standby, from 10 to 3000 kVA",
-    "07": "Deep-well and solar pumping, 4\u2033 to 12\u2033",
-    "08": "Filtration, media and switchgear built to spec",
-    "09": "Pre-integrated racks, aisles and monitoring",
-    "10": "Borehole steel for aggressive water chemistry",
+    "07": "Deep-well, surface, solar and specialty pumping",
+    "08": "Off-grid and hybrid pumping, IP54/IP65 rated",
+    "09": "Switchgear and automation built to specification",
+    "10": "Filtration and treatment for potable and process water",
+    "11": "Borehole steel for aggressive water chemistry",
   };
 
   return (
@@ -144,11 +145,11 @@ export default function Products() {
               className="font-display font-bold text-ink text-[clamp(2.3rem,5vw,3.9rem)] leading-[1.06] mt-5"
               style={{ letterSpacing: "-0.02em" }}
             >
-              Ten product lines. <span className="text-volt">One supplier.</span>
+              Eleven product lines. <span className="text-volt">One supplier.</span>
             </h1>
             <p className="text-lg font-light text-mist max-w-2xl mt-5">
               Solar, power electronics, generators, pumps and water systems —
-              supplied, installed and serviced across Ethiopia.
+              supplied, installed and supported across Ethiopia.
             </p>
             <div className="divider-volt mt-7" />
           </Reveal>

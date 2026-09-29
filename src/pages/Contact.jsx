@@ -308,9 +308,14 @@ export default function Contact() {
               <Reveal delay={140}>
                 <div className="card-dark p-6">
                   <p className="eyebrow text-mist">Showroom</p>
-                  <p className="text-sm font-light text-mist leading-relaxed mt-4">
+                  <a
+                    href={CONTACT.mapLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-sm font-light text-mist leading-relaxed mt-4 hover:text-volt transition-colors"
+                  >
                     {CONTACT.showroom}
-                  </p>
+                  </a>
                   <p className="text-xs font-light text-mist/80 mt-3">
                     Walk-in support, product demos and technical advice.
                   </p>

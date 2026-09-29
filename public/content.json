@@ -1,5 +1,5 @@
 {
-  "blurb": "Power electronics, solar and water systems — supplied, installed and serviced across Ethiopia.",
+  "blurb": "Energy, water, and electromechanical solutions — supplied, installed, and supported across Ethiopia.",
   "videoEmbed": "https://www.youtube-nocookie.com/embed/AQLMv_EcZZM",
   "aboutParagraphs": [
     "Scepto Import PLC is a leading importer and supplier of energy, water, and electromechanical solutions across Ethiopia. We combine trusted technologies, technical expertise, and customer-focused service to provide reliable solutions for organizations, businesses, and homes."
@@ -16,28 +16,29 @@
     "whatsapp": "+251 988 88 8855",
     "whatsappHref": "https://wa.me/251988888855",
     "email": "info@scepto.net",
-    "emailHref": "mailto:info@scepto.net"
+    "emailHref": "mailto:info@scepto.net",
+    "mapLink": "https://maps.app.goo.gl/H87SMa4kQExQRbqb6"
   },
   "heroSlides": [
     {
-      "src": "/images/products/kstar-hybrid-inverter.png",
-      "alt": "KSTAR 30–125kW IP65 Hybrid Inverter"
+      "src": "/images/frontpage/IMG_3941.jpg",
+      "alt": "Solar panel installation"
     },
     {
-      "src": "/images/products/generator-kp-bd20p.jpg",
-      "alt": "KP-BD20P Diesel Generator"
+      "src": "/images/frontpage/IMG_3936.jpg",
+      "alt": "Solar installation project"
     },
     {
-      "src": "/images/products/generator-large.jpg",
-      "alt": "High-capacity Diesel Generator"
+      "src": "/images/frontpage/IMG_3948.jpg",
+      "alt": "Energy infrastructure deployment"
     },
     {
-      "src": "/images/products/solar-panel.jpg",
-      "alt": "JA Solar PV Module"
+      "src": "/images/frontpage/IMG_4414.jpg",
+      "alt": "Field installation"
     },
     {
-      "src": "/images/products/kstar-hh6ks-allinone.png",
-      "alt": "KSTAR All-in-One Storage"
+      "src": "/images/frontpage/IMG_3943.jpg",
+      "alt": "Solar power system"
     }
   ],
   "stats": [
@@ -138,7 +139,11 @@
         "630W",
         "720W+",
         "Low degradation",
-        "High efficiency"
+        "High efficiency",
+        "Breakers",
+        "Surge protectors",
+        "Sensors",
+        "Earthing rods"
       ],
       "note": "Sole authorized agent — Ethiopia",
       "img": "/images/products/solar-panel.jpg",
@@ -160,7 +165,7 @@
     {
       "num": "03",
       "domain": "solar",
-      "title": "Energy Storage",
+      "title": "Energy Storage (Batteries)",
       "brand": "CATL & EVE LFP",
       "desc": "IP21 indoor and IP54 outdoor lithium cabinets, scalable with intelligent fan cooling and 10ms backup switching.",
       "tags": [
@@ -214,43 +219,56 @@
       "domain": "water",
       "title": "Pumps",
       "brand": "Franklin Electric · Shiyuan",
-      "desc": "4″–12″ deep-well submersible and solar pumps.",
+      "desc": "Submersible, surface, solar and specialty/marine pumps. 4″–12″ deep-well and booster sets for irrigation, domestic and industrial applications.",
       "tags": [
-        "Franklin Electric",
-        "Shiyuan",
-        "Submersible"
+        "Submersible",
+        "Surface",
+        "Solar",
+        "Specialty/Marine"
       ],
       "img": "/images/products/pump.png"
     },
     {
       "num": "08",
       "domain": "water",
-      "title": "Water Treatment & Controls",
-      "brand": "Kaz · Pibo Electric",
-      "desc": "Kaz filtration units, treatment media, and Pibo Electric control panels, switchgear and automation assemblies.",
+      "title": "Solar Pump Inverters",
+      "brand": "MICNO",
+      "desc": "Solar pump inverters, IP54/IP65, for off-grid and hybrid water pumping systems. Built for reliable operation in remote and demanding environments.",
       "tags": [
-        "Kaz",
-        "Pibo Electric",
+        "IP54/IP65",
+        "Off-grid",
+        "Hybrid pumping"
+      ],
+      "img": "/images/logos/micno.png"
+    },
+    {
+      "num": "09",
+      "domain": "water",
+      "title": "Control Panels",
+      "brand": "Pibo Electric",
+      "desc": "Control panels, switchgear and automation assemblies built to specification for industrial and commercial installations.",
+      "tags": [
+        "Switchgear",
+        "Automation",
+        "Custom built"
+      ],
+      "img": "/images/accessories/changeover-switch.jpeg"
+    },
+    {
+      "num": "10",
+      "domain": "water",
+      "title": "Water Treatment / Filters",
+      "brand": "Kaz",
+      "desc": "Water filtration units and treatment media for potable and process water.",
+      "tags": [
         "Filtration",
-        "Switchgear"
+        "Treatment media",
+        "Potable water"
       ],
       "img": "/images/products/ro-drinking.jpeg"
     },
     {
-      "num": "09",
-      "domain": "data",
-      "title": "Data Centres",
-      "brand": "KSTAR",
-      "desc": "Micro to full-scale — pre-integrated racks, aisles, monitoring.",
-      "tags": [
-        "Pre-integrated",
-        "Monitoring",
-        "Racks"
-      ],
-      "img": "/images/products/data-center.png"
-    },
-    {
-      "num": "10",
+      "num": "11",
       "domain": "water",
       "title": "Steel Casings & Riser Pipes",
       "brand": "Scepto Supply",
@@ -310,43 +328,43 @@
   "departments": [
     {
       "num": "01",
-      "name": "Sales Engineering",
-      "desc": "System sizing, quotations and technical proposals."
-    },
-    {
-      "num": "02",
-      "name": "Customer Service",
-      "desc": "Enquiries, order status and walk-in support."
-    },
-    {
-      "num": "03",
-      "name": "After-Sales Management",
-      "desc": "Commissioning, maintenance and warranty."
-    },
-    {
-      "num": "04",
-      "name": "Tender",
-      "desc": "Public and private bid preparation."
-    },
-    {
-      "num": "05",
       "name": "Logistics",
       "desc": "Import, clearing and nationwide delivery."
     },
     {
-      "num": "06",
-      "name": "Marketing",
-      "desc": "Brand, catalogue and trade communications."
-    },
-    {
-      "num": "07",
+      "num": "02",
       "name": "Finance",
       "desc": "Invoicing, terms and LC documentation."
     },
     {
-      "num": "08",
+      "num": "03",
       "name": "HR & Admin",
       "desc": "People, facilities and office operations."
+    },
+    {
+      "num": "04",
+      "name": "Sales Engineer",
+      "desc": "System sizing, quotations and technical proposals."
+    },
+    {
+      "num": "05",
+      "name": "Marketing",
+      "desc": "Brand, catalogue and trade communications."
+    },
+    {
+      "num": "06",
+      "name": "Customer Service & After-Sales Department",
+      "desc": "Enquiries, order status, commissioning, maintenance and warranty."
+    },
+    {
+      "num": "07",
+      "name": "Tender",
+      "desc": "Public and private bid preparation."
+    },
+    {
+      "num": "08",
+      "name": "Warehouse",
+      "desc": "Storage, inventory and dispatch."
     }
   ],
   "domains": [
@@ -366,5 +384,268 @@
       "id": "data",
       "label": "Data & Infrastructure"
     }
-  ]
+  ],
+  "clients": {
+    "intro": "Scepto Import PLC has successfully delivered power, renewable energy, water, and electromechanical solutions to a diverse range of organizations across humanitarian, healthcare, financial, government, and infrastructure sectors.",
+    "outro": "Our experience spans different organizations and sectors including humanitarian programs, healthcare facilities, banking institutions, public infrastructure, water projects, industrial operations, and community development initiatives throughout Ethiopia.",
+    "groups": [
+      {
+        "id": "international",
+        "name": "International Organizations & NGOs",
+        "icon": "globe",
+        "clients": [
+          "International Organization for Migration (IOM)",
+          "Doctors with Africa CUAMM",
+          "Organization for Women in Self Employment (WISE)",
+          "Regional Environment Centre and Network (RCN)"
+        ]
+      },
+      {
+        "id": "healthcare",
+        "name": "Healthcare & Research",
+        "icon": "health",
+        "clients": [
+          "Armauer Hansen Research Institute (AHRI)",
+          "Menelik Surgical Center"
+        ]
+      },
+      {
+        "id": "banking",
+        "name": "Banking & Financial Institutions",
+        "icon": "bank",
+        "clients": [
+          "National Bank of Ethiopia (NBE)",
+          "Commercial Bank of Ethiopia (CBE)",
+          "Awash Bank",
+          "Sidama Bank S.C.",
+          "Debub Global Bank S.C.",
+          "Bunna International Bank S.C.",
+          "EthSwitch"
+        ]
+      },
+      {
+        "id": "government",
+        "name": "Government & Public Institutions",
+        "icon": "government",
+        "clients": [
+          "Addis Ababa City Government",
+          "Ethiopian Agricultural Transformation Institute (ATI)",
+          "Ethiopian Customs Commission",
+          "Federal Judicial Administration Council Secretariat",
+          "Oromia Regional Bureau",
+          "SNNPR Water & Irrigation Development Bureau"
+        ]
+      },
+      {
+        "id": "infrastructure",
+        "name": "Water, Infrastructure & Industrial",
+        "icon": "industry",
+        "clients": [
+          "South Water Works Construction Enterprise",
+          "Amhara Water Works Construction Enterprise",
+          "Isat Water Works",
+          "Ethiopian Petroleum Supply Enterprise",
+          "Wonji Shoa Sugar Factory",
+          "Trans Ethiopia PLC"
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "intro": "From site assessment to commissioning — we handle the entire project, end to end.",
+    "capabilities": [
+      { "label": "Site Assessment", "desc": "Load analysis & survey" },
+      { "label": "Supply", "desc": "Panels, inverters, batteries" },
+      { "label": "Engineering", "desc": "Custom system design" },
+      { "label": "Installation", "desc": "Professional mounting" },
+      { "label": "Commissioning", "desc": "Testing & handover" },
+      { "label": "Maintenance", "desc": "After-sales support" }
+    ],
+    "sectors": [
+      {
+        "id": "government",
+        "name": "Government & Public Sector",
+        "desc": "Power infrastructure for city administrations and public institutions.",
+        "projects": [
+          {
+            "id": "addis-ababa-city-admin",
+            "client": "Addis Ababa City Administration",
+            "location": "Addis Ababa, Ethiopia",
+            "title": "20KVA Dual UPS Power Backup System",
+            "scope": "Supply & Install",
+            "summary": "Redundant UPS backup with two 20KVA units in parallel, each with a 20-battery rack.",
+            "items": [
+              { "name": "20KVA UPS", "model": "YDC3320H", "qty": 2, "unit": "pcs" },
+              { "name": "VRLA Battery", "model": "12V/100AH", "qty": 20, "unit": "pcs" },
+              { "name": "Battery Stand", "model": "Customized", "qty": 2, "unit": "pcs" }
+            ]
+          },
+          {
+            "id": "assosa-city-admin",
+            "client": "Assosa City Administration",
+            "location": "Assosa, Ethiopia",
+            "title": "40KVA UPS Power Backup Solution",
+            "scope": "Supply & Install",
+            "summary": "40KVA transformerless UPS with a 32-battery bank for extended grid outage coverage.",
+            "items": [
+              { "name": "40KVA UPS", "model": "YDC3340H", "qty": 1, "unit": "pcs" },
+              { "name": "VRLA Battery", "model": "12V/100AH", "qty": 32, "unit": "pcs" },
+              { "name": "Battery Stand", "model": "Customized", "qty": 1, "unit": "pcs" }
+            ]
+          },
+          {
+            "id": "diredawa-transport",
+            "client": "Diredawa Transport and Logistics Service",
+            "location": "Diredawa, Ethiopia",
+            "title": "60KVA Transformer-Based UPS for Logistics Hub",
+            "scope": "Supply & Install",
+            "summary": "60KVA transformer-based UPS with 32 batteries for continuous logistics operations.",
+            "items": [
+              { "name": "60KVA/54KW UPS", "model": "EP 60", "qty": 1, "unit": "set" },
+              { "name": "VRLA Battery", "model": "6-FM-100AH", "qty": 32, "unit": "sets" },
+              { "name": "Battery Stand", "model": "Customized", "qty": 2, "unit": "pcs" }
+            ]
+          },
+          {
+            "id": "aawsa",
+            "client": "AAWSA — Addis Ababa Water and Sewerage Authority",
+            "location": "Addis Ababa, Ethiopia",
+            "title": "120KVA UPS for Critical Water Infrastructure",
+            "scope": "Supply & Install",
+            "summary": "120KVA UPS with 32-battery bank protecting critical water and sewerage infrastructure.",
+            "items": [
+              { "name": "120KVA UPS", "model": "EP 120", "qty": 1, "unit": "pcs" },
+              { "name": "VRLA Battery", "model": "12V/100AH", "qty": 32, "unit": "pcs" },
+              { "name": "Battery Stand", "model": "Customized", "qty": 1, "unit": "pcs" }
+            ]
+          },
+          {
+            "id": "sheger-court",
+            "client": "Sheger City Supreme Court",
+            "location": "Sheger, Ethiopia",
+            "title": "Mobile Solar Power System for Advertising Van",
+            "scope": "Design, Supply & Install",
+            "summary": "Off-grid solar system with 8 lithium batteries and a 10kW inverter for a mobile advertising van.",
+            "items": [
+              { "name": "Lithium Rack Battery", "model": "5.12kWh", "qty": 8, "unit": "pcs" },
+              { "name": "Hybrid Inverter", "model": "10kW", "qty": 1, "unit": "pcs" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ngo",
+        "name": "NGO & International Organizations",
+        "desc": "Solar and backup power for international organizations and research institutes.",
+        "projects": [
+          {
+            "id": "horn-of-africa-env",
+            "client": "Horn of Africa Regional Environment Center and Network",
+            "location": "Ethiopia",
+            "title": "Dual UPS for Meeting and Server Rooms",
+            "scope": "Supply & Install",
+            "summary": "Separate online double-conversion UPS units — 3KVA for meeting room, 6KVA rack-type for server room.",
+            "items": [
+              { "name": "Online UPS — Meeting Room", "model": "3KVA", "qty": 1, "unit": "pcs" },
+              { "name": "Rack-type Online UPS — Server Room", "model": "6KVA", "qty": 1, "unit": "pcs" }
+            ]
+          },
+          {
+            "id": "iom-headoffice",
+            "client": "IOM — International Organization for Migration, Head Office",
+            "location": "Addis Ababa, Ethiopia",
+            "title": "Full Solarization & Inverter Integration",
+            "scope": "Solar Design, Supply & Install",
+            "summary": "Full solarization — 2 hybrid inverters, 8 batteries, 108 rooftop panels, plus retrofitting 4 existing inverters.",
+            "items": [
+              { "name": "KSTAR Hybrid Inverter", "model": "10KVA", "qty": 2, "unit": "pcs" },
+              { "name": "Lithium Battery", "model": "5.1kWh", "qty": 8, "unit": "pcs" },
+              { "name": "Solar Panel — Rooftop", "model": "—", "qty": 108, "unit": "pcs" },
+              { "name": "Existing Inverter Solarization", "model": "40KVA", "qty": 4, "unit": "pcs" }
+            ]
+          },
+          {
+            "id": "iom-medical",
+            "client": "IOM — International Organization for Migration, Medical Office",
+            "location": "Addis Ababa, Ethiopia",
+            "title": "Hybrid Solar Power with 54-Panel Rooftop Array",
+            "scope": "Solar Design, Supply & Install",
+            "summary": "3 hybrid inverters with 4 batteries each, backed by a 54-panel rooftop array.",
+            "items": [
+              { "name": "KSTAR Hybrid Inverter", "model": "10KVA", "qty": 3, "unit": "pcs" },
+              { "name": "Lithium Battery", "model": "5.1kWh", "qty": 4, "unit": "pcs" },
+              { "name": "Solar Panel — Rooftop", "model": "—", "qty": 54, "unit": "pcs" }
+            ]
+          },
+          {
+            "id": "ahri",
+            "client": "Armauer Hansen Research Institute (AHRI)",
+            "location": "Ethiopia",
+            "title": "Hybrid Solar Inverter with Battery Storage",
+            "scope": "Supply, installation, and commissioning",
+            "summary": "6KVA hybrid inverter with two lithium batteries for research facility backup.",
+            "items": [
+              { "name": "KSTAR Hybrid Inverter", "model": "6KVA", "qty": 1, "unit": "pcs" },
+              { "name": "Lithium Battery", "model": "5.1kWh", "qty": 2, "unit": "pcs" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "private",
+        "name": "Private Sector",
+        "desc": "Custom energy solutions for businesses and lab facilities.",
+        "projects": [
+          {
+            "id": "scepto-showroom",
+            "client": "Scepto Import PLC — Showroom",
+            "location": "Addis Ababa, Ethiopia",
+            "title": "Showroom Solar Demo System",
+            "scope": "Supply, installation, and commissioning",
+            "summary": "Live demo system — 5.1kWh battery with a 6kW hybrid inverter for visiting clients.",
+            "items": [
+              { "name": "Lithium Battery", "model": "H Pack 5.1kWh", "qty": 1, "unit": "pcs" },
+              { "name": "Hybrid Inverter", "model": "6kW", "qty": 1, "unit": "pcs" }
+            ]
+          },
+          {
+            "id": "scepto-headoffice",
+            "client": "Scepto Import PLC — Head Office",
+            "location": "Addis Ababa, Ethiopia",
+            "title": "Office Hybrid Power System",
+            "scope": "Supply, installation, and commissioning",
+            "summary": "Hybrid inverter with two 5kWh batteries powering the Scepto head office.",
+            "items": [
+              { "name": "Lithium Battery", "model": "5kWh", "qty": 2, "unit": "pcs" },
+              { "name": "Hybrid Inverter", "model": "Hybrid", "qty": 1, "unit": "pcs" }
+            ]
+          },
+          {
+            "id": "aacon-construction",
+            "client": "Aacon Construction",
+            "location": "Ethiopia",
+            "title": "Hybrid Inverter Power Solution",
+            "scope": "Supply, installation, and commissioning",
+            "summary": "5.12kWh lithium battery with 6kW hybrid inverter for off-grid construction site power.",
+            "items": [
+              { "name": "Lithium Battery", "model": "5.12kWh", "qty": 1, "unit": "pcs" },
+              { "name": "Hybrid Inverter", "model": "6kW", "qty": 1, "unit": "pcs" }
+            ]
+          },
+          {
+            "id": "tecno-lab",
+            "client": "Tecno Lab Interactive PLC",
+            "location": "Ethiopia",
+            "title": "Hybrid Inverter for Lab Operations",
+            "scope": "Supply, installation, and commissioning",
+            "summary": "6KVA hybrid inverter with 5.1kWh battery for stable lab equipment power.",
+            "items": [
+              { "name": "Lithium Battery", "model": "5.1kWh", "qty": 1, "unit": "pcs" },
+              { "name": "Hybrid Inverter", "model": "6KVA", "qty": 1, "unit": "pcs" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }
