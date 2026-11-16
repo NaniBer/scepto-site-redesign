@@ -1,11 +1,15 @@
-import { useEffect, useState, useCallback } from "react";
-import contentFallback from "../../public/content.json";
+import { useEffect, useState, useCallback, useContext } from "react";
+import ImageField, { ImageEditingContext } from "../components/admin/ImageField.jsx";
+import { SITE_IMAGE_DEFAULTS } from "../data/site-images.js";
+import { useUpdateContent } from "../data/ContentContext.jsx";
 
 const TABS = [
   { id: "contact", label: "Contact" },
   { id: "stats", label: "Stats" },
   { id: "partners", label: "Partners" },
   { id: "products", label: "Products" },
+  { id: "accessories", label: "Accessories" },
+  { id: "images", label: "Website images" },
   { id: "departments", label: "Departments" },
   { id: "sectors", label: "Sectors" },
   { id: "general", label: "General" },
@@ -21,6 +25,9 @@ export default function Admin() {
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState("");
+  const [pendingImages, setPendingImages] = useState(0);
+  const updatePublicContent = useUpdateContent();
 
   useEffect(() => {
     document.title = "Admin — Scepto Import PLC";
@@ -44,20 +51,21 @@ export default function Admin() {
 
   const loadData = useCallback(async () => {
     setLoading(true);
+    setLoadError("");
     try {
       const resp = await fetch(API);
       if (!resp.ok) throw new Error("API unavailable");
       const json = await resp.json();
       setData(json);
     } catch {
-      setData(contentFallback);
+      setLoadError("Content could not be loaded. Try again before making changes.");
     }
     setLoading(false);
   }, []);
 
   useEffect(() => {
-    if (authed && !data) loadData();
-  }, [authed, data, loadData]);
+    if (authed) loadData();
+  }, [authed, loadData]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -84,6 +92,11 @@ export default function Admin() {
   };
 
   const save = async () => {
+    if (pendingImages) return;
+    if (!data.heroSlides?.length || data.heroSlides.some((slide) => !slide.src)) {
+      setMsg({ type: "error", text: "Choose an image for every homepage slide. Keep at least one slide." });
+      return;
+    }
     setSaving(true);
     setMsg(null);
     try {
@@ -97,6 +110,7 @@ export default function Admin() {
       });
       const result = await resp.json();
       if (!resp.ok) throw new Error(result.error || "Save failed");
+      updatePublicContent(data);
       setMsg({ type: "success", text: "Saved successfully" });
     } catch (err) {
       setMsg({ type: "error", text: err.message });
@@ -138,15 +152,19 @@ export default function Admin() {
   if (loading || !data) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-bg">
-        <p className="text-mist font-light">Loading content...</p>
+        <div className="max-w-sm p-6 text-center">
+          <p role={loadError ? "alert" : "status"} className="text-mist font-light">{loadError || "Loading content..."}</p>
+          {loadError && <button type="button" onClick={loadData} className="btn-volt mt-4">Try again</button>}
+        </div>
       </div>
     );
   }
 
   return (
+    <ImageEditingContext.Provider value={{ password, disabled: saving || pendingImages > 0, onBusyChange: (delta) => setPendingImages((count) => count + delta) }}>
     <div className="min-h-screen bg-bg text-ink">
       <div className="border-b border-line sticky top-0 bg-bg/95 backdrop-blur z-50">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-display font-bold text-lg text-ink">Scepto Admin</h1>
             <p className="text-xs text-mist font-light">Content management</p>
@@ -154,13 +172,14 @@ export default function Admin() {
           <div className="flex items-center gap-3">
             <button
               onClick={save}
-              disabled={saving}
+              disabled={saving || pendingImages > 0}
               className="btn-volt text-sm px-4 py-2"
             >
-              {saving ? "Saving..." : "Save changes"}
+              {saving ? "Saving..." : pendingImages ? "Uploading..." : "Save changes"}
             </button>
             <button
               onClick={handleLogout}
+              disabled={saving || pendingImages > 0}
               className="btn-ghost text-sm px-4 py-2"
             >
               Logout
@@ -200,13 +219,16 @@ export default function Admin() {
 
         {tab === "contact" && <ContactEditor data={data.contact} onChange={(v) => update("contact", v)} />}
         {tab === "stats" && <ArrayEditor data={data.stats} onChange={(v) => update("stats", v)} fields={["num", "prefix", "suffix", "label"]} labels={["Number", "Prefix", "Suffix", "Label"]} title="Stats" />}
-        {tab === "partners" && <ArrayEditor data={data.partners} onChange={(v) => update("partners", v)} fields={["name", "logo", "desc", "origin", "status", "featured"]} labels={["Name", "Logo path", "Description", "Origin", "Status", "Featured"]} title="Partners" />}
-        {tab === "products" && <ArrayEditor data={data.products} onChange={(v) => update("products", v)} fields={["num", "domain", "title", "brand", "desc", "img", "featured"]} labels={["Number", "Domain", "Title", "Brand", "Description", "Image path", "Featured"]} title="Products" />}
+        {tab === "partners" && <ArrayEditor data={data.partners} onChange={(v) => update("partners", v)} fields={["name", "logo", "desc", "origin", "status", "featured"]} labels={["Name", "Logo", "Description", "Origin", "Status", "Featured"]} title="Partners" />}
+        {tab === "products" && <ArrayEditor data={data.products} onChange={(v) => update("products", v)} fields={["num", "domain", "title", "brand", "model", "subtitle", "desc", "tags", "img", "featured"]} labels={["Number", "Domain", "Title", "Brand", "Model / range (shown on cards)", "Subtitle", "Description", "Technical specs (one per line; use Label: value for a table)", "Image", "Featured"]} title="Products" />}
+        {tab === "accessories" && <ArrayEditor data={data.accessories || []} onChange={(v) => update("accessories", v)} fields={["name", "img"]} labels={["Name", "Image"]} title="Accessories" />}
+        {tab === "images" && <WebsiteImages data={data} onChange={update} />}
         {tab === "departments" && <ArrayEditor data={data.departments} onChange={(v) => update("departments", v)} fields={["num", "name", "desc"]} labels={["Number", "Name", "Description"]} title="Departments" />}
         {tab === "sectors" && <ArrayEditor data={data.sectors} onChange={(v) => update("sectors", v)} fields={["sector", "desc", "tag"]} labels={["Sector", "Description", "Tag"]} title="Sectors" />}
         {tab === "general" && <GeneralEditor data={data} onChange={update} />}
       </div>
     </div>
+    </ImageEditingContext.Provider>
   );
 }
 
@@ -218,6 +240,9 @@ function ContactEditor({ data, onChange }) {
     { key: "shortCode", label: "Short code" },
     { key: "phone", label: "Phone (display)" },
     { key: "phoneHref", label: "Phone (href)" },
+    { key: "landline", label: "Landline (display)" },
+    { key: "landlineHref", label: "Landline (href)" },
+    { key: "mapLink", label: "Map link" },
     { key: "showroomPhone", label: "Showroom phone (display)" },
     { key: "showroomPhoneHref", label: "Showroom phone (href)" },
     { key: "whatsapp", label: "WhatsApp (display)" },
@@ -230,8 +255,9 @@ function ContactEditor({ data, onChange }) {
       <h2 className="font-display font-bold text-xl text-ink">Contact Info</h2>
       {fields.map((f) => (
         <div key={f.key}>
-          <label className="block text-xs uppercase tracking-[0.1em] text-mist mb-1.5">{f.label}</label>
+          <label htmlFor={`contact-${f.key}`} className="block text-xs uppercase tracking-[0.1em] text-mist mb-1.5">{f.label}</label>
           <input
+            id={`contact-${f.key}`}
             type="text"
             value={data[f.key] || ""}
             onChange={(e) => set(f.key, e.target.value)}
@@ -243,7 +269,8 @@ function ContactEditor({ data, onChange }) {
   );
 }
 
-function ArrayEditor({ data, onChange, fields, labels, title }) {
+function ArrayEditor({ data, onChange, fields, labels, title, minItems = 0 }) {
+  const { disabled } = useContext(ImageEditingContext);
   const setItem = (idx, key, val) => {
     const next = [...data];
     next[idx] = { ...next[idx], [key]: val };
@@ -253,10 +280,11 @@ function ArrayEditor({ data, onChange, fields, labels, title }) {
     onChange(data.filter((_, i) => i !== idx));
   };
   const addItem = () => {
-    const newItem = {};
+    const newItem = title === "Products" ? { tags: [] } : {};
     fields.forEach((f) => {
       if (f === "featured") newItem[f] = false;
       else if (f === "num") newItem[f] = String(data.length + 1).padStart(2, "0");
+      else if (f === "tags") newItem[f] = [];
       else newItem[f] = "";
     });
     onChange([...data, newItem]);
@@ -266,21 +294,28 @@ function ArrayEditor({ data, onChange, fields, labels, title }) {
     <div>
       <div className="flex items-center justify-between mb-6">
         <h2 className="font-display font-bold text-xl text-ink">{title}</h2>
-        <button onClick={addItem} className="btn-ghost text-sm px-3 py-1.5">+ Add</button>
+        <button onClick={addItem} disabled={disabled} className="btn-ghost text-sm px-3 py-1.5 disabled:opacity-50">+ Add</button>
       </div>
       <div className="space-y-4">
         {data.map((item, idx) => (
           <div key={idx} className="card-dark p-5">
             <div className="flex items-center justify-between mb-4">
               <span className="text-xs text-mist font-medium">#{idx + 1}</span>
-              <button onClick={() => removeItem(idx)} className="text-xs text-red-400 hover:text-red-300">Remove</button>
+              <button onClick={() => removeItem(idx)} disabled={disabled || data.length <= minItems} className="text-xs text-red-400 hover:text-red-300 disabled:opacity-40">Remove</button>
             </div>
             <div className="grid sm:grid-cols-2 gap-3">
               {fields.map((f, fi) => (
-                <div key={f} className={f === "desc" ? "sm:col-span-2" : ""}>
-                  <label className="block text-xs uppercase tracking-[0.1em] text-mist mb-1">{labels[fi]}</label>
-                  {f === "featured" ? (
+                <div key={f} className={f === "desc" || f === "tags" ? "sm:col-span-2" : ""}>
+                  {["img", "logo", "src"].includes(f) ? (
+                    <ImageField label={`${item.title || item.name || item.alt || `${title} ${idx + 1}`} ${f === "logo" ? "logo" : "image"}`} value={item[f] || ""} onChange={(value) => setItem(idx, f, value)} logo={f === "logo"} />
+                  ) : <>
+                  <label htmlFor={`${title}-${idx}-${f}`} className="block text-xs uppercase tracking-[0.1em] text-mist mb-1">{labels[fi]}</label>
+                  {f === "tags" ? (
+                    <textarea id={`${title}-${idx}-${f}`} disabled={disabled} value={(item.tags || []).join("\n")} onChange={(event) => setItem(idx, f, event.target.value.split("\n"))} className="form-input-dark w-full min-h-28" />
+                  ) : f === "featured" ? (
                     <select
+                      id={`${title}-${idx}-${f}`}
+                      disabled={disabled}
                       value={String(item[f] || false)}
                       onChange={(e) => setItem(idx, f, e.target.value === "true")}
                       className="form-input-dark w-full"
@@ -290,18 +325,39 @@ function ArrayEditor({ data, onChange, fields, labels, title }) {
                     </select>
                   ) : (
                     <input
+                      id={`${title}-${idx}-${f}`}
+                      disabled={disabled}
                       type="text"
                       value={item[f] || ""}
                       onChange={(e) => setItem(idx, f, e.target.value)}
                       className="form-input-dark w-full"
                     />
                   )}
+                  </>}
                 </div>
               ))}
             </div>
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+function WebsiteImages({ data, onChange }) {
+  const images = { ...SITE_IMAGE_DEFAULTS, ...data.images };
+  return (
+    <div className="space-y-12">
+      <div>
+        <h2 className="font-display font-bold text-xl text-ink">Website images</h2>
+        <p className="text-sm text-mist mt-2">Choose your images, then save changes to update the website.</p>
+        <div className="grid sm:grid-cols-2 gap-8 mt-6">
+          {[["logo", "Company logo"], ["homeShowroom", "Homepage showroom photo"], ["aboutShowroom", "About showroom photo"]].map(([key, label]) => (
+            <ImageField key={key} label={label} value={images[key]} onChange={(value) => onChange("images", { ...images, [key]: value })} logo={key === "logo"} />
+          ))}
+        </div>
+      </div>
+      <ArrayEditor title="Homepage slideshow" data={data.heroSlides || []} onChange={(value) => onChange("heroSlides", value)} fields={["src", "alt", "title"]} labels={["Image", "Image description", "Slide label (e.g. Solar energy)"]} minItems={1} />
     </div>
   );
 }

@@ -2,7 +2,7 @@
   "blurb": "Energy, water, and electromechanical solutions — supplied, installed, and supported across Ethiopia.",
   "videoEmbed": "https://www.youtube-nocookie.com/embed/AQLMv_EcZZM",
   "aboutParagraphs": [
-    "Scepto Import PLC is a leading importer and supplier of energy, water, and electromechanical solutions across Ethiopia. We combine trusted technologies, technical expertise, and customer-focused service to provide reliable solutions for organizations, businesses, and homes."
+    "Founded in 2013, Scepto Import PLC supplies energy, water and electromechanical solutions across Ethiopia. Our offering spans pumps, generators, UPS systems, inverters, solar panels, water filters, control panels and steel casing, supported by technical expertise and dependable after-sales service."
   ],
   "aboutMotto": "Driven by quality, powered for innovation, Built for reliability.",
   "contact": {
@@ -17,36 +17,47 @@
     "whatsappHref": "https://wa.me/251988888855",
     "email": "info@scepto.net",
     "emailHref": "mailto:info@scepto.net",
-    "mapLink": "https://maps.app.goo.gl/H87SMa4kQExQRbqb6"
+    "mapLink": "https://maps.app.goo.gl/H87SMa4kQExQRbqb6",
+    "landline": "+251 116 29 2176",
+    "landlineHref": "tel:+251116292176"
   },
   "heroSlides": [
     {
-      "src": "/images/frontpage/IMG_3941.jpg",
-      "alt": "Solar panel installation"
+      "src": "/images/hero/solar-modules.jpg",
+      "alt": "JA Solar modules on display at the Scepto showroom",
+      "title": "Solar energy",
+      "position": "50% 62%"
     },
     {
-      "src": "/images/frontpage/IMG_3936.jpg",
-      "alt": "Solar installation project"
+      "src": "/images/hero/water-filtration.jpg",
+      "alt": "Water filtration housings",
+      "title": "Water filtration"
     },
     {
-      "src": "/images/frontpage/IMG_3948.jpg",
-      "alt": "Energy infrastructure deployment"
+      "src": "/images/hero/pump-control-panel.jpg",
+      "alt": "Pump control panel",
+      "title": "Pumping & controls"
     },
     {
-      "src": "/images/frontpage/IMG_4414.jpg",
-      "alt": "Field installation"
+      "src": "/images/hero/backup-power.jpg",
+      "alt": "KSTAR UPS backup power systems",
+      "title": "Backup power",
+      "position": "50% 35%"
     },
     {
-      "src": "/images/frontpage/IMG_3943.jpg",
-      "alt": "Solar power system"
+      "src": "/images/hero/water-purifier.jpg",
+      "alt": "Water purification system",
+      "title": "Water treatment",
+      "position": "50% 40%"
     }
   ],
   "stats": [
     {
-      "num": 14,
+      "id": "founded",
+      "num": 2013,
       "prefix": "",
-      "suffix": "+",
-      "label": "Years of Experience"
+      "suffix": "",
+      "label": "Established"
     },
     {
       "num": 8,
@@ -63,20 +74,20 @@
   ],
   "partners": [
     {
-      "name": "JA Solar",
-      "logo": "/images/logos/ja-solar.svg",
-      "desc": "Tier-1 photovoltaic modules, 520–720W+, high efficiency with low degradation.",
-      "origin": "China",
-      "status": "Sole Agent — Ethiopia",
-      "featured": true
+      "name": "Franklin Electric / IMPO",
+      "logo": "/images/logos/franklin-electric.png",
+      "desc": "4–12-inch submersible pumps and rewindable motors, plus vertical multistage pumps and booster sets.",
+      "origin": "USA / Turkey",
+      "status": "Supply Partner",
+      "featured": false
     },
     {
-      "name": "KSTAR",
-      "logo": "/images/logos/kstar.png",
-      "desc": "UPS, hybrid inverters, lithium storage and precision cooling. Top-5 global UPS brand.",
+      "name": "Shiyuan",
+      "logo": "/images/logos/shiyuan.png",
+      "desc": "Solar AC/DC deep-well, surface, dewatering and specialty pumps, with MPPT controllers.",
       "origin": "China",
-      "status": "Authorized Dealer",
-      "featured": true
+      "status": "Supply Partner",
+      "featured": false
     },
     {
       "name": "Keypower",
@@ -87,17 +98,33 @@
       "featured": false
     },
     {
-      "name": "Franklin Electric / IMPO",
-      "logo": "/images/logos/franklin-electric.png",
-      "desc": "Submersible, solar and booster pumps. Deep-well and booster sets, 4″ to 12″.",
-      "origin": "USA / Turkey",
+      "name": "KSTAR",
+      "logo": "/images/logos/kstar.png",
+      "desc": "UPS, hybrid inverters, lithium storage and precision cooling. Top-5 global UPS brand.",
+      "origin": "China",
+      "status": "Authorized Dealer",
+      "featured": true
+    },
+    {
+      "name": "JA Solar",
+      "logo": "/images/logos/ja-solar.svg",
+      "desc": "Tier-1 photovoltaic modules, 520–720W+, high efficiency with low degradation.",
+      "origin": "China",
+      "status": "Sole Agent — Ethiopia",
+      "featured": true
+    },
+    {
+      "name": "MICNO",
+      "logo": "/images/logos/micno.png",
+      "desc": "Solar pump drives: IP65 models from 0.75–75 kW and IP54 models from 75–132 kW, with MPPT and pump protection.",
+      "origin": "China",
       "status": "Supply Partner",
       "featured": false
     },
     {
-      "name": "Shiyuan",
-      "logo": "/images/logos/shiyuan.png",
-      "desc": "Solar and surface pumps for irrigation, domestic and industrial applications.",
+      "name": "Pibo Electric",
+      "logo": "/images/logos/PIBO.jpeg",
+      "desc": "Pump control panels from 5.5–110 kW, including auto-transformer and soft-starter types.",
       "origin": "China",
       "status": "Supply Partner",
       "featured": false
@@ -109,176 +136,215 @@
       "origin": "China",
       "status": "Supply Partner",
       "featured": false
-    },
-    {
-      "name": "Pibo Electric",
-      "logo": "/images/logos/PIBO.jpeg",
-      "desc": "Control panels, switchgear and automation assemblies built to specification.",
-      "origin": "China",
-      "status": "Supply Partner",
-      "featured": false
-    },
-    {
-      "name": "MICNO",
-      "logo": "/images/logos/micno.png",
-      "desc": "Solar pump inverters, IP54/IP65, for off-grid and hybrid water pumping systems.",
-      "origin": "China",
-      "status": "Supply Partner",
-      "featured": false
     }
   ],
   "products": [
     {
       "num": "01",
-      "domain": "solar",
-      "title": "Solar PV Modules",
-      "brand": "JA Solar",
-      "desc": "520W, 630W, 720W and above. High efficiency, low degradation, durable construction. Tier-1 photovoltaic modules built to perform in demanding environments.",
+      "domain": "water",
+      "title": "Submersible & Booster Pumps",
+      "brand": "Franklin Electric / IMPO",
+      "desc": "IMPO submersible pumps and rewindable motors in 4–12-inch sizes, plus vertical multistage pumps and booster sets. Stainless steel, noryl and cast-iron models for water supply and industrial applications.",
       "tags": [
-        "520W",
-        "630W",
-        "720W+",
-        "Low degradation",
-        "High efficiency",
-        "Breakers",
-        "Surge protectors",
-        "Sensors",
-        "Earthing rods"
+        "4–12-inch submersible pumps",
+        "Rewindable motors",
+        "Vertical multistage and booster sets",
+        "Up to 16 bar; 15 m³/h at 50 Hz, 18 m³/h at 60 Hz"
       ],
-      "note": "Sole authorized agent — Ethiopia",
-      "img": "/images/products/solar-panel.jpg",
-      "featured": true
+      "img": "/images/products/pump.png",
+      "id": "impo-pumps",
+      "subtitle": "Deep-well pumping, rewindable motors and booster sets"
     },
     {
       "num": "02",
-      "domain": "solar",
-      "title": "Hybrid Inverters",
-      "brand": "KSTAR",
-      "desc": "3.6kW Knight off-grid to 125kW IP65 hybrid inverters with on/off-grid capability, surge protection and app monitoring.",
+      "domain": "water",
+      "title": "Solar & Specialty Pumps",
+      "brand": "Shiyuan",
+      "desc": "AC/DC deep-well and surface pumps, sewage and dewatering pumps, irrigation and swimming-pool pumps. Solar controllers offer MPPT, IP65 protection, motor protection and optional 4G/app control. Specialty offerings include bilge, vortex gas and chemical-processing pumps.",
       "tags": [
-        "3.6–6kW",
-        "30–125kW IP65",
-        "98.7% efficiency"
+        "AC, DC and AC/DC pumping",
+        "Surface, sewage and dewatering",
+        "Irrigation and swimming-pool pumps",
+        "MPPT controllers with IP65 protection",
+        "Specialty and marine pumps"
       ],
-      "img": "/images/products/kstar-hh6ks-allinone.png"
+      "img": "/images/products/pump.png",
+      "id": "shiyuan-pumps",
+      "subtitle": "Solar water pumping for farms, homes and industry"
     },
     {
       "num": "03",
-      "domain": "solar",
-      "title": "Energy Storage (Batteries)",
-      "brand": "CATL & EVE LFP",
-      "desc": "IP21 indoor and IP54 outdoor lithium cabinets, scalable with intelligent fan cooling and 10ms backup switching.",
+      "domain": "power",
+      "title": "Generators",
+      "brand": "Keypower",
+      "desc": "Silent and open-type diesel generators from 10–3000 kVA, plus portable generators rated 3.2–7 kW. Backup and heavy-duty power for residential, commercial and industrial applications.",
       "tags": [
-        "60–260 kWh",
-        "6,000 cycles",
-        "192–832V"
+        "Diesel: 10–3000 kVA",
+        "Silent and open type",
+        "Portable: 3.2–7 kW"
       ],
-      "img": "/images/products/lithium-battery.jpg"
+      "img": "/images/products/generator-kp-bd20p.jpg",
+      "id": "keypower-generators",
+      "subtitle": "Prime and standby power, with portable options"
     },
     {
       "num": "04",
       "domain": "power",
       "title": "UPS Systems",
       "brand": "KSTAR",
-      "desc": "Transformer-based, transformerless and modular systems for banking, IT and industry.",
+      "desc": "UPS systems from 600 VA–1000 kVA: offline line-interactive, online double-conversion rack and tower, transformer-based and modular configurations. Supported by KSTAR sealed lead-acid (VRLA) batteries.",
       "tags": [
-        "UID 10–800 kVA",
-        "HPM Modular",
-        "VRLA"
+        "600 VA–1000 kVA overall range",
+        "Line-interactive and online double-conversion",
+        "Rack, tower, transformer-based and modular",
+        "VRLA UPS batteries"
       ],
-      "img": "/images/products/kstar-6kva-tower.png"
+      "img": "/images/products/kstar-6kva-tower.png",
+      "id": "kstar-ups",
+      "subtitle": "Backup power for banking, IT and industry"
     },
     {
       "num": "05",
-      "domain": "data",
-      "title": "Precision Cooling",
-      "brand": "FocusAir · MatrixAir",
-      "desc": "Free-cooling, in-row units and StationAir for data centres, comms rooms and labs.",
+      "domain": "solar",
+      "title": "Hybrid & Off-grid Inverters",
+      "brand": "KSTAR",
+      "desc": "Knight Series 3.6/6 kW off-grid inverters; Home Series 3.6–10 kW single-phase hybrid and all-in-one systems; and 30–125 kW IP65 hybrid inverters for larger installations. Model-dependent WiFi/app monitoring, MPPT and surge protection.",
       "tags": [
-        "Free-cooling",
-        "In-row",
-        "365-day duty"
+        "Knight: 3.6/6 kW off-grid",
+        "Home Series: 3.6–10 kW hybrid/all-in-one",
+        "Commercial: 30–125 kW, IP65",
+        "Up to 98.7% efficiency on the commercial range"
       ],
-      "img": "/images/products/kstar-cooling.png"
+      "img": "/images/products/kstar-hh6ks-allinone.png",
+      "id": "kstar-inverters",
+      "subtitle": "Distinct inverter ranges for homes and larger installations"
     },
     {
       "num": "06",
-      "domain": "power",
-      "title": "Generators",
-      "brand": "Keypower",
-      "desc": "10–3000 kVA diesel, silent & open, plus portables.",
+      "domain": "solar",
+      "title": "Energy Storage (Batteries)",
+      "brand": "KSTAR · EVE / CATL cells",
+      "desc": "KSTAR residential lithium storage uses CATL/EVE cells, including H-PACK systems with a 6,000-cycle rating. EVE IP21 indoor high-voltage cabinets cover approximately 60–260 kWh and 192–832 V. IP54 CATL/EVE cabinet solutions provide model-dependent monitoring and backup switching.",
       "tags": [
-        "10–3000 kVA",
-        "Silent",
-        "ATS"
+        "Residential H-PACK: 6,000 cycles",
+        "EVE indoor cabinets: IP21, 60–260 kWh",
+        "Indoor high-voltage range: 192–832 V",
+        "Outdoor cabinet solutions: IP54"
       ],
-      "img": "/images/products/generator-kp-bd20p.jpg"
+      "img": "/images/products/lithium-battery.jpg",
+      "id": "energy-storage",
+      "subtitle": "Residential batteries and larger storage cabinets"
     },
     {
       "num": "07",
-      "domain": "water",
-      "title": "Pumps",
-      "brand": "Franklin Electric · Shiyuan",
-      "desc": "Submersible, surface, solar and specialty/marine pumps. 4″–12″ deep-well and booster sets for irrigation, domestic and industrial applications.",
+      "domain": "data",
+      "title": "Precision Cooling",
+      "brand": "KSTAR",
+      "desc": "Data-centre cooling solutions include FocusAir and MatrixAir free-cooling series, in-row FocusAir units, StationAir and MatrixAir TM systems. Available solutions span small facilities to larger installations.",
       "tags": [
-        "Submersible",
-        "Surface",
-        "Solar",
-        "Specialty/Marine"
+        "FocusAir and MatrixAir free-cooling",
+        "In-row cooling",
+        "StationAir and MatrixAir TM"
       ],
-      "img": "/images/products/pump.png"
+      "img": "/images/products/kstar-cooling.png",
+      "id": "kstar-cooling",
+      "subtitle": "Cooling systems for data centres and equipment rooms"
     },
     {
-      "num": "08",
-      "domain": "water",
-      "title": "Solar Pump Inverters",
-      "brand": "MICNO",
-      "desc": "Solar pump inverters, IP54/IP65, for off-grid and hybrid water pumping systems. Built for reliable operation in remote and demanding environments.",
+      "id": "kstar-data-centres",
+      "title": "Data Centres",
+      "brand": "KSTAR",
+      "domain": "data",
+      "desc": "Data-centre infrastructure from small installations to larger-capacity systems, including integrated racks, monitoring and cooling solutions.",
       "tags": [
-        "IP54/IP65",
-        "Off-grid",
-        "Hybrid pumping"
+        "Integrated infrastructure",
+        "Racks and monitoring",
+        "Cooling integration"
       ],
-      "img": "/images/logos/micno.png"
+      "subtitle": "Integrated infrastructure for data-centre installations",
+      "img": "/images/products/data-center.png",
+      "num": "08"
     },
     {
       "num": "09",
-      "domain": "water",
-      "title": "Control Panels",
-      "brand": "Pibo Electric",
-      "desc": "Control panels, switchgear and automation assemblies built to specification for industrial and commercial installations.",
+      "domain": "solar",
+      "title": "Solar PV Modules",
+      "brand": "JA Solar",
+      "desc": "JA Solar photovoltaic modules in 520 W, 630 W, 720 W and higher ratings, with high efficiency, durable construction and low degradation for residential, commercial and industrial installations.",
       "tags": [
-        "Switchgear",
-        "Automation",
-        "Custom built"
+        "520 W",
+        "630 W",
+        "720 W and above",
+        "High efficiency and low degradation"
       ],
-      "img": "/images/accessories/changeover-switch.jpeg"
+      "note": "Sole authorized agent — Ethiopia",
+      "img": "/images/products/solar-panel.jpg",
+      "featured": true,
+      "id": "ja-solar-modules",
+      "subtitle": "Solar modules for rooftops, businesses and industry"
     },
     {
       "num": "10",
       "domain": "water",
-      "title": "Water Treatment / Filters",
-      "brand": "Kaz",
-      "desc": "Water filtration units and treatment media for potable and process water.",
+      "title": "Solar Pump Inverters",
+      "brand": "MICNO",
+      "desc": "Solar pump drives with built-in MPPT: IP65 models rated 0.75–75 kW and IP54 models rated 75–132 kW. Features include low-light sleep/wake-up, dry-running and water-full protection, Modbus communication and hybrid AC/DC inputs, depending on the series.",
       "tags": [
-        "Filtration",
-        "Treatment media",
-        "Potable water"
+        "IP65: 0.75–75 kW",
+        "IP54: 75–132 kW",
+        "Built-in MPPT",
+        "Dry-running and water-full protection"
       ],
-      "img": "/images/products/ro-drinking.jpeg"
+      "img": "/images/logos/micno.png",
+      "id": "micno-pump-inverters",
+      "subtitle": "Solar pump drives with distinct IP65 and IP54 ranges"
     },
     {
       "num": "11",
       "domain": "water",
+      "title": "Control Panels",
+      "brand": "Pibo Electric",
+      "desc": "Pump control panels covering 5.5–110 kW. Auto-transformer and soft-starter types support safe pump starting and operation, with durable construction and straightforward integration.",
+      "tags": [
+        "Pump operation: 5.5–110 kW",
+        "Auto-transformer starters",
+        "Soft-starter panels"
+      ],
+      "img": "/images/products/pibo-control-panel.png",
+      "id": "pibo-control-panels",
+      "subtitle": "Control panels for safe pump starting and operation"
+    },
+    {
+      "num": "12",
+      "domain": "water",
+      "title": "Water Treatment / Filters",
+      "brand": "Kaz",
+      "desc": "Water treatment for household through industrial applications: softeners, reverse-osmosis and UV systems, under-sink filters, countertop purifiers, 10/20-inch housings and cartridges, calcium hypochlorite treatment chemical, and shower, dirt-removal and tap filters.",
+      "tags": [
+        "Water softeners, RO and UV systems",
+        "Under-sink and countertop purifiers",
+        "10-inch and 20-inch housings/cartridges",
+        "Calcium hypochlorite and other water filters"
+      ],
+      "img": "/images/products/ro-drinking.jpeg",
+      "id": "kaz-water-treatment",
+      "subtitle": "Water treatment from household needs to industrial use"
+    },
+    {
+      "num": "13",
+      "domain": "water",
       "title": "Steel Casings & Riser Pipes",
       "brand": "Scepto Supply",
-      "desc": "Blind & screen borehole casings (6″–12″) and riser pipes, built for aggressive water chemistry.",
+      "desc": "Blind and screen borehole steel casings in 6, 8, 10 and 12-inch diameters, designed for aggressive water chemistry. Medium- and heavy-duty steel riser pipes are available in 2–4-inch diameters.",
       "tags": [
-        "6″–12″",
-        "Blind & screen",
-        "Riser pipes"
+        "Casings: 6, 8, 10 and 12 inches",
+        "Blind and screen types",
+        "Riser pipes: 2–4 inches",
+        "Medium- and heavy-duty riser classes"
       ],
-      "img": "/images/products/steel-casings.png"
+      "img": "/images/products/steel-casings.png",
+      "id": "steel-casings",
+      "subtitle": "Separate casing and riser-pipe sizes for borehole projects"
     }
   ],
   "sectors": [
@@ -454,12 +520,30 @@
   "projects": {
     "intro": "From site assessment to commissioning — we handle the entire project, end to end.",
     "capabilities": [
-      { "label": "Site Assessment", "desc": "Load analysis & survey" },
-      { "label": "Supply", "desc": "Panels, inverters, batteries" },
-      { "label": "Engineering", "desc": "Custom system design" },
-      { "label": "Installation", "desc": "Professional mounting" },
-      { "label": "Commissioning", "desc": "Testing & handover" },
-      { "label": "Maintenance", "desc": "After-sales support" }
+      {
+        "label": "Site Assessment",
+        "desc": "Load analysis & survey"
+      },
+      {
+        "label": "Supply",
+        "desc": "Panels, inverters, batteries"
+      },
+      {
+        "label": "Engineering",
+        "desc": "Custom system design"
+      },
+      {
+        "label": "Installation",
+        "desc": "Professional mounting"
+      },
+      {
+        "label": "Commissioning",
+        "desc": "Testing & handover"
+      },
+      {
+        "label": "Maintenance",
+        "desc": "After-sales support"
+      }
     ],
     "sectors": [
       {
@@ -473,11 +557,26 @@
             "location": "Addis Ababa, Ethiopia",
             "title": "20KVA Dual UPS Power Backup System",
             "scope": "Supply & Install",
-            "summary": "Redundant UPS backup with two 20KVA units in parallel, each with a 20-battery rack.",
+            "summary": "Redundant UPS backup with two 20KVA units and customized battery racks.",
             "items": [
-              { "name": "20KVA UPS", "model": "YDC3320H", "qty": 2, "unit": "pcs" },
-              { "name": "VRLA Battery", "model": "12V/100AH", "qty": 20, "unit": "pcs" },
-              { "name": "Battery Stand", "model": "Customized", "qty": 2, "unit": "pcs" }
+              {
+                "name": "20KVA UPS",
+                "model": "YDC3320H",
+                "qty": 2,
+                "unit": "pcs"
+              },
+              {
+                "name": "VRLA Battery",
+                "model": "12V/100AH",
+                "qty": 20,
+                "unit": "pcs"
+              },
+              {
+                "name": "Battery Stand",
+                "model": "Customized",
+                "qty": 2,
+                "unit": "pcs"
+              }
             ]
           },
           {
@@ -488,9 +587,24 @@
             "scope": "Supply & Install",
             "summary": "40KVA transformerless UPS with a 32-battery bank for extended grid outage coverage.",
             "items": [
-              { "name": "40KVA UPS", "model": "YDC3340H", "qty": 1, "unit": "pcs" },
-              { "name": "VRLA Battery", "model": "12V/100AH", "qty": 32, "unit": "pcs" },
-              { "name": "Battery Stand", "model": "Customized", "qty": 1, "unit": "pcs" }
+              {
+                "name": "40KVA UPS",
+                "model": "YDC3340H",
+                "qty": 1,
+                "unit": "pcs"
+              },
+              {
+                "name": "VRLA Battery",
+                "model": "12V/100AH",
+                "qty": 32,
+                "unit": "pcs"
+              },
+              {
+                "name": "Battery Stand",
+                "model": "Customized",
+                "qty": 1,
+                "unit": "pcs"
+              }
             ]
           },
           {
@@ -501,9 +615,24 @@
             "scope": "Supply & Install",
             "summary": "60KVA transformer-based UPS with 32 batteries for continuous logistics operations.",
             "items": [
-              { "name": "60KVA/54KW UPS", "model": "EP 60", "qty": 1, "unit": "set" },
-              { "name": "VRLA Battery", "model": "6-FM-100AH", "qty": 32, "unit": "sets" },
-              { "name": "Battery Stand", "model": "Customized", "qty": 2, "unit": "pcs" }
+              {
+                "name": "60KVA/54KW UPS",
+                "model": "EP 60",
+                "qty": 1,
+                "unit": "set"
+              },
+              {
+                "name": "VRLA Battery",
+                "model": "6-FM-100AH",
+                "qty": 32,
+                "unit": "sets"
+              },
+              {
+                "name": "Battery Stand",
+                "model": "Customized",
+                "qty": 2,
+                "unit": "pcs"
+              }
             ]
           },
           {
@@ -514,9 +643,24 @@
             "scope": "Supply & Install",
             "summary": "120KVA UPS with 32-battery bank protecting critical water and sewerage infrastructure.",
             "items": [
-              { "name": "120KVA UPS", "model": "EP 120", "qty": 1, "unit": "pcs" },
-              { "name": "VRLA Battery", "model": "12V/100AH", "qty": 32, "unit": "pcs" },
-              { "name": "Battery Stand", "model": "Customized", "qty": 1, "unit": "pcs" }
+              {
+                "name": "120KVA UPS",
+                "model": "EP 120",
+                "qty": 1,
+                "unit": "pcs"
+              },
+              {
+                "name": "VRLA Battery",
+                "model": "12V/100AH",
+                "qty": 32,
+                "unit": "pcs"
+              },
+              {
+                "name": "Battery Stand",
+                "model": "Customized",
+                "qty": 1,
+                "unit": "pcs"
+              }
             ]
           },
           {
@@ -527,8 +671,18 @@
             "scope": "Design, Supply & Install",
             "summary": "Off-grid solar system with 8 lithium batteries and a 10kW inverter for a mobile advertising van.",
             "items": [
-              { "name": "Lithium Rack Battery", "model": "5.12kWh", "qty": 8, "unit": "pcs" },
-              { "name": "Hybrid Inverter", "model": "10kW", "qty": 1, "unit": "pcs" }
+              {
+                "name": "Lithium Rack Battery",
+                "model": "5.12kWh",
+                "qty": 8,
+                "unit": "pcs"
+              },
+              {
+                "name": "Hybrid Inverter",
+                "model": "10kW",
+                "qty": 1,
+                "unit": "pcs"
+              }
             ]
           }
         ]
@@ -546,8 +700,18 @@
             "scope": "Supply & Install",
             "summary": "Separate online double-conversion UPS units — 3KVA for meeting room, 6KVA rack-type for server room.",
             "items": [
-              { "name": "Online UPS — Meeting Room", "model": "3KVA", "qty": 1, "unit": "pcs" },
-              { "name": "Rack-type Online UPS — Server Room", "model": "6KVA", "qty": 1, "unit": "pcs" }
+              {
+                "name": "Online UPS — Meeting Room",
+                "model": "3KVA",
+                "qty": 1,
+                "unit": "pcs"
+              },
+              {
+                "name": "Rack-type Online UPS — Server Room",
+                "model": "6KVA",
+                "qty": 1,
+                "unit": "pcs"
+              }
             ]
           },
           {
@@ -558,10 +722,30 @@
             "scope": "Solar Design, Supply & Install",
             "summary": "Full solarization — 2 hybrid inverters, 8 batteries, 108 rooftop panels, plus retrofitting 4 existing inverters.",
             "items": [
-              { "name": "KSTAR Hybrid Inverter", "model": "10KVA", "qty": 2, "unit": "pcs" },
-              { "name": "Lithium Battery", "model": "5.1kWh", "qty": 8, "unit": "pcs" },
-              { "name": "Solar Panel — Rooftop", "model": "—", "qty": 108, "unit": "pcs" },
-              { "name": "Existing Inverter Solarization", "model": "40KVA", "qty": 4, "unit": "pcs" }
+              {
+                "name": "KSTAR Hybrid Inverter",
+                "model": "10KVA",
+                "qty": 2,
+                "unit": "pcs"
+              },
+              {
+                "name": "Lithium Battery",
+                "model": "5.1kWh",
+                "qty": 8,
+                "unit": "pcs"
+              },
+              {
+                "name": "Solar Panel — Rooftop",
+                "model": "—",
+                "qty": 108,
+                "unit": "pcs"
+              },
+              {
+                "name": "Existing Inverter Solarization",
+                "model": "40KVA",
+                "qty": 4,
+                "unit": "pcs"
+              }
             ]
           },
           {
@@ -570,11 +754,26 @@
             "location": "Addis Ababa, Ethiopia",
             "title": "Hybrid Solar Power with 54-Panel Rooftop Array",
             "scope": "Solar Design, Supply & Install",
-            "summary": "3 hybrid inverters with 4 batteries each, backed by a 54-panel rooftop array.",
+            "summary": "3 hybrid inverters, lithium battery storage and a 54-panel rooftop array.",
             "items": [
-              { "name": "KSTAR Hybrid Inverter", "model": "10KVA", "qty": 3, "unit": "pcs" },
-              { "name": "Lithium Battery", "model": "5.1kWh", "qty": 4, "unit": "pcs" },
-              { "name": "Solar Panel — Rooftop", "model": "—", "qty": 54, "unit": "pcs" }
+              {
+                "name": "KSTAR Hybrid Inverter",
+                "model": "10KVA",
+                "qty": 3,
+                "unit": "pcs"
+              },
+              {
+                "name": "Lithium Battery",
+                "model": "5.1kWh",
+                "qty": 4,
+                "unit": "pcs"
+              },
+              {
+                "name": "Solar Panel — Rooftop",
+                "model": "—",
+                "qty": 54,
+                "unit": "pcs"
+              }
             ]
           },
           {
@@ -585,8 +784,18 @@
             "scope": "Supply, installation, and commissioning",
             "summary": "6KVA hybrid inverter with two lithium batteries for research facility backup.",
             "items": [
-              { "name": "KSTAR Hybrid Inverter", "model": "6KVA", "qty": 1, "unit": "pcs" },
-              { "name": "Lithium Battery", "model": "5.1kWh", "qty": 2, "unit": "pcs" }
+              {
+                "name": "KSTAR Hybrid Inverter",
+                "model": "6KVA",
+                "qty": 1,
+                "unit": "pcs"
+              },
+              {
+                "name": "Lithium Battery",
+                "model": "5.1kWh",
+                "qty": 2,
+                "unit": "pcs"
+              }
             ]
           }
         ]
@@ -604,8 +813,18 @@
             "scope": "Supply, installation, and commissioning",
             "summary": "Live demo system — 5.1kWh battery with a 6kW hybrid inverter for visiting clients.",
             "items": [
-              { "name": "Lithium Battery", "model": "H Pack 5.1kWh", "qty": 1, "unit": "pcs" },
-              { "name": "Hybrid Inverter", "model": "6kW", "qty": 1, "unit": "pcs" }
+              {
+                "name": "Lithium Battery",
+                "model": "H Pack 5.1kWh",
+                "qty": 1,
+                "unit": "pcs"
+              },
+              {
+                "name": "Hybrid Inverter",
+                "model": "6kW",
+                "qty": 1,
+                "unit": "pcs"
+              }
             ]
           },
           {
@@ -616,8 +835,18 @@
             "scope": "Supply, installation, and commissioning",
             "summary": "Hybrid inverter with two 5kWh batteries powering the Scepto head office.",
             "items": [
-              { "name": "Lithium Battery", "model": "5kWh", "qty": 2, "unit": "pcs" },
-              { "name": "Hybrid Inverter", "model": "Hybrid", "qty": 1, "unit": "pcs" }
+              {
+                "name": "Lithium Battery",
+                "model": "5kWh",
+                "qty": 2,
+                "unit": "pcs"
+              },
+              {
+                "name": "Hybrid Inverter",
+                "model": "Hybrid",
+                "qty": 1,
+                "unit": "pcs"
+              }
             ]
           },
           {
@@ -628,8 +857,18 @@
             "scope": "Supply, installation, and commissioning",
             "summary": "5.12kWh lithium battery with 6kW hybrid inverter for off-grid construction site power.",
             "items": [
-              { "name": "Lithium Battery", "model": "5.12kWh", "qty": 1, "unit": "pcs" },
-              { "name": "Hybrid Inverter", "model": "6kW", "qty": 1, "unit": "pcs" }
+              {
+                "name": "Lithium Battery",
+                "model": "5.12kWh",
+                "qty": 1,
+                "unit": "pcs"
+              },
+              {
+                "name": "Hybrid Inverter",
+                "model": "6kW",
+                "qty": 1,
+                "unit": "pcs"
+              }
             ]
           },
           {
@@ -640,12 +879,50 @@
             "scope": "Supply, installation, and commissioning",
             "summary": "6KVA hybrid inverter with 5.1kWh battery for stable lab equipment power.",
             "items": [
-              { "name": "Lithium Battery", "model": "5.1kWh", "qty": 1, "unit": "pcs" },
-              { "name": "Hybrid Inverter", "model": "6KVA", "qty": 1, "unit": "pcs" }
+              {
+                "name": "Lithium Battery",
+                "model": "5.1kWh",
+                "qty": 1,
+                "unit": "pcs"
+              },
+              {
+                "name": "Hybrid Inverter",
+                "model": "6KVA",
+                "qty": 1,
+                "unit": "pcs"
+              }
             ]
           }
         ]
       }
     ]
-  }
+  },
+  "foundedYear": 2013,
+  "accessories": [
+    {
+      "id": "dc-breaker",
+      "name": "DC Breaker",
+      "img": "/images/accessories/breaker.jpeg"
+    },
+    {
+      "id": "earthing-rod-with-clamp",
+      "name": "Earthing Rod with Clamp",
+      "img": "/images/accessories/earthing-rod.png"
+    },
+    {
+      "id": "changeover-switch",
+      "name": "Changeover Switch",
+      "img": "/images/accessories/changeover-switch.jpeg"
+    },
+    {
+      "id": "water-probe-sensor",
+      "name": "Water Probe Sensor",
+      "img": "/images/accessories/water-probe-sensor.jpeg"
+    },
+    {
+      "id": "pv-surge-protector",
+      "name": "PV Surge Protector",
+      "img": "/images/accessories/surge-protection.jpg"
+    }
+  ]
 }

@@ -8,6 +8,8 @@ import { ContentProvider } from "./data/ContentContext.jsx";
 import Home from "./pages/Home.jsx";
 import About from "./pages/About.jsx";
 import Products from "./pages/Products.jsx";
+import ProductCategory from "./pages/ProductCategory.jsx";
+import ProductDetail from "./pages/ProductDetail.jsx";
 import Projects from "./pages/Projects.jsx";
 import Contact from "./pages/Contact.jsx";
 import Admin from "./pages/Admin.jsx";
@@ -34,6 +36,8 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/products" element={<Products />} />
+            <Route path="/products/:category" element={<ProductCategory />} />
+            <Route path="/products/:category/:slug" element={<ProductDetail />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/admin" element={<Admin />} />

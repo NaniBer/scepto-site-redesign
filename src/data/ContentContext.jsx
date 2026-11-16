@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { DEFAULTS } from "../data/content.js";
 
 const ContentContext = createContext(DEFAULTS);
+const ContentUpdateContext = createContext(() => {});
 
 export function ContentProvider({ children }) {
   const [data, setData] = useState(DEFAULTS);
@@ -24,12 +25,18 @@ export function ContentProvider({ children }) {
   }, []);
 
   return (
-    <ContentContext.Provider value={data}>
-      {children}
-    </ContentContext.Provider>
+    <ContentUpdateContext.Provider value={setData}>
+      <ContentContext.Provider value={data}>
+        {children}
+      </ContentContext.Provider>
+    </ContentUpdateContext.Provider>
   );
 }
 
 export function useContent() {
   return useContext(ContentContext);
+}
+
+export function useUpdateContent() {
+  return useContext(ContentUpdateContext);
 }

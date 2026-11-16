@@ -2,14 +2,25 @@ import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { NAV, SOCIALS } from "../data/content.js";
 import { useContent } from "../data/ContentContext.jsx";
+import { SITE_IMAGE_DEFAULTS } from "../data/site-images.js";
 
 export default function Header() {
-  const { contact: CONTACT } = useContent();
+  const { contact: CONTACT, images } = useContent();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const solid = scrolled || open;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 420);
+        last = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -25,18 +36,20 @@ export default function Header() {
   return (
     <>
       <header
-        className="fixed top-0 left-0 right-0 transition-all duration-300"
+        className="fixed top-0 left-0 right-0 transition-[background-color,backdrop-filter,border-color,box-shadow,transform] duration-500"
         style={{
-          backgroundColor: scrolled ? "rgba(6, 13, 26, 0.96)" : "rgba(11, 22, 38, 0.92)",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          borderBottom: scrolled ? "1px solid var(--color-line)" : "1px solid transparent",
+          backgroundColor: solid ? "color-mix(in srgb, var(--color-deep) 96%, transparent)" : "transparent",
+          backdropFilter: solid ? "blur(14px)" : "blur(0px)",
+          WebkitBackdropFilter: solid ? "blur(14px)" : "blur(0px)",
+          borderBottom: solid ? "1px solid var(--color-line)" : "1px solid transparent",
+          boxShadow: scrolled ? "0 10px 30px rgba(0, 0, 0, 0.25)" : "none",
+          transform: hidden && !open ? "translateY(-100%)" : "none",
           zIndex: 100,
         }}
       >
         <div className="shell flex items-center justify-between h-[76px]">
           <Link to="/" aria-label="Scepto Import PLC — home" className="flex items-center">
-            <img src="/images/scepto-logo.png" alt="Scepto Import PLC" className="h-11 w-auto" fetchPriority="high" />
+            <img src={images?.logo || SITE_IMAGE_DEFAULTS.logo} alt="Scepto Import PLC" className="h-11 w-auto max-w-48 object-contain" fetchPriority="high" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-9" aria-label="Primary">
@@ -60,7 +73,7 @@ export default function Header() {
               WhatsApp
             </a>
             <Link to="/contact" className="btn-volt text-sm !py-2.5 !px-5">
-              Get a quote
+              Request a quote
             </Link>
           </div>
 
@@ -96,7 +109,7 @@ export default function Header() {
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: "#060d1a",
+            backgroundColor: "var(--color-deep)",
             zIndex: 90,
           }}
         >
@@ -109,12 +122,12 @@ export default function Header() {
                 onClick={() => setOpen(false)}
                 className="py-5 text-2xl font-display font-semibold border-b flex items-center justify-between"
                 style={({ isActive }) => ({
-                  color: isActive ? "#f7b500" : "#f4f7fb",
-                  borderColor: "#22334b",
+                  color: isActive ? "var(--color-volt)" : "var(--color-ink)",
+                  borderColor: "var(--color-line)",
                 })}
               >
                 {item.label}
-                <span className="text-sm font-body font-normal" style={{ color: "#9badc6" }}>0{i + 1}</span>
+                <span className="text-sm font-body font-normal" style={{ color: "var(--color-mist)" }}>0{i + 1}</span>
               </NavLink>
             ))}
             <div className="flex flex-col gap-3 mt-8">
@@ -127,7 +140,7 @@ export default function Header() {
                 WhatsApp us
               </a>
               <Link to="/contact" onClick={() => setOpen(false)} className="btn-volt w-full">
-                Get a quote
+                Request a quote
               </Link>
             </div>
           </nav>

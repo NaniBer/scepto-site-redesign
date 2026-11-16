@@ -31,7 +31,7 @@ export default function ScrollProgress() {
         left: 0,
         height: "2px",
         width: `${progress}%`,
-        background: "#f7b500",
+        background: "var(--color-volt)",
         zIndex: 9999,
         transition: reducedMotion ? "none" : "width 0.1s ease-out",
       }}

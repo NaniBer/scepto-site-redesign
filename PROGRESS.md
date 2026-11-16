@@ -61,3 +61,39 @@
 - Vercel deploy: `vercel deploy --prod --yes` from project root
 - SPA rewrite in vercel.json ensures deep links work
 - Deploy the full site (all pages), not just changed page — Vite builds all at once
+
+## 2026-10-01 — Admin images and production redeploy
+- Added image previews, upload and searchable image selection for products, partner logos, company logo, showroom photos and homepage slides.
+- Uploads persist in the existing Redis service in production; local development uses public/images/uploads.
+- Improved tablet/mobile process numbering and department layout on About.
+- Production deployment: dpl_2J51u17zyDLDFtZvMtiyL4oqaXaV, aliased to https://scepto-site.vercel.app. User explicitly approved this redeploy.
+- Validation: production build, five backend tests, live authentication and unauthorized-upload checks, image upload/retrieval/library reuse, content save/reload and original-content restoration. All six public/admin routes serve the new application bundle. Browser login, session restoration after reload, and Save changes success were also verified; the test connection intermittently timed out while loading previews.
+
+
+## 2026-10-06 — Company-profile reconciliation and production content sync
+- Reviewed all 12 pages of the updated company profile and cross-checked supplied manufacturer brochures. Expanded the catalogue to 13 product lines in profile order, separating IMPO/Shiyuan pumps and Pibo/Kaz offerings while retaining brochure-supported ranges and existing data-centre offerings.
+- Added per-product captions and editable full specification lists, visible solar accessories, Established 2013, the missing landline and office map link. Extracted the correct Pibo control-panel and earthing-rod photos from the profile; retained other current image choices.
+- Backed up local and saved production data, then explicitly synchronized Redis content. Restored the existing client list, 13 projects and requested department order. Reconciliation preserves slideshow/company/product/partner image choices, unrelated content and extra offerings.
+- Production deployment: dpl_HvLWUj18cCVoZkaysmJGmzoAgYpv, aliased to https://scepto-site.vercel.app. User approved corrections, content synchronization and redeployment.
+- Validation: all seven tests and production build passed. Production GET exactly matches backups/production-content-plan.json after live admin saving. Browser verified login, Save changes success, session restoration, 13 product editors, image chooser/library, public catalogue, projects, clients, department order and contact/map links. Mobile accessory/admin and tablet catalogue views were inspected.
+- Connection timeout on the first synchronization attempt occurred before saving; unchanged production was confirmed before retry. Retry completed and saved data was verified.
+- Before/after production snapshots are in backups; docs/content-sync-notes.txt documents the procedure. Client questions are drafted in docs/client-clarifications.txt and have not been sent. INVT/MICNO, current inventory, the 50+ claim, conflicting project battery quantities and real testimonials remain subject to client confirmation.
+
+
+## 2026-10-06 — Requested redeployment
+- User requested another production redeploy; completed as dpl_EJkjLPvufyCQ1g98Wany1BWWg3TL, aliased to https://scepto-site.vercel.app.
+- Production build and all seven tests passed. Live saved content exactly matches the snapshot taken before deployment (13 product lines); authentication and admin route checks passed. Browser confirmed the catalogue and admin login page. No content synchronization or production edits were needed for this redeploy.
+
+
+## 2026-10-07 — Live photo comparison with company profile
+- Read-only audit of the current production product/accessory image selections and live image files against visible company-profile pages. Reviewed all 13 product and five accessory pictures, homepage product slides and both showroom photos. No production content or image selections changed.
+- Five visual matches: cooling unit, Pibo panel, Kaz RO assembly, casing bundle and earthing rod. Eleven other catalogue/accessory images differ in photograph/model and need manufacturer confirmation or replacement for strict PDF parity.
+- Clear replacements: duplicated pump image under Shiyuan, MICNO logo in a product-photo slot, and homepage showroom fallback IMG_1641.jpg showing a Pibo panel rather than the storefront. About storefront shows the same recognizable premises as the profile from a different angle.
+- Saved full findings and three side-by-side comparison sheets plus a summary graphic in docs/photo-audit.
+
+## 2026-11-12 — Client comment round (website commentes.docx)
+- Homepage rebuilt after the Wider reference: transparent header that turns solid on scroll, full-viewport hero slider (crossfade, slow zoom, scroll parallax), category cards, "Why choose Scepto" in the About-our-company layout, partner logo carousel on white, dark navy "Get a Quote" band (shared CtaBand on Home, About, Products, Projects, categories, product pages).
+- Catalogue: /products (categories) -> /products/:category (grid) -> /products/:category/:slug (detail with specs and Request a Quote, which prefills the contact form). Optional `model` and `gallery` fields per product; admin has a Model field.
+- Partner logos trimmed to their artwork (same files, same names); keypower.png recolored from white to navy for the white background. Hero photos rotated into public/images/hero/.
+- Production Redis still holds the old heroSlides: sync (docs/content-sync-notes.txt) or edit slides in /admin to show the new hero. Not applied, not deployed.
+- Palette aligned to the logo artwork (sampled from scepto-logo.png): yellow #F9B018, blue #1359A4. Navy backgrounds are now blue navy (#0B2545 family) instead of near-black; off-brand bright blue #2f80ff removed. Official client colour codes were not supplied; swap the tokens at the top of src/index.css if they differ.

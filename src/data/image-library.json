@@ -1,0 +1,158 @@
+[
+  {
+    "src": "/images/accessories/breaker.jpeg",
+    "name": "breaker"
+  },
+  {
+    "src": "/images/accessories/changeover-switch.jpeg",
+    "name": "changeover switch"
+  },
+  {
+    "src": "/images/accessories/earthing.webp",
+    "name": "earthing"
+  },
+  {
+    "src": "/images/accessories/surge-protection.jpg",
+    "name": "surge protection"
+  },
+  {
+    "src": "/images/accessories/water-probe-sensor.jpeg",
+    "name": "water probe sensor"
+  },
+  {
+    "src": "/images/frontpage/IMG_1641.jpg",
+    "name": "IMG 1641"
+  },
+  {
+    "src": "/images/frontpage/IMG_1645.jpg",
+    "name": "IMG 1645"
+  },
+  {
+    "src": "/images/frontpage/IMG_3928.jpg",
+    "name": "IMG 3928"
+  },
+  {
+    "src": "/images/frontpage/IMG_3930.jpg",
+    "name": "IMG 3930"
+  },
+  {
+    "src": "/images/frontpage/IMG_3936.jpg",
+    "name": "IMG 3936"
+  },
+  {
+    "src": "/images/frontpage/IMG_3941.jpg",
+    "name": "IMG 3941"
+  },
+  {
+    "src": "/images/frontpage/IMG_3943.jpg",
+    "name": "IMG 3943"
+  },
+  {
+    "src": "/images/frontpage/IMG_3944.jpg",
+    "name": "IMG 3944"
+  },
+  {
+    "src": "/images/frontpage/IMG_3948.jpg",
+    "name": "IMG 3948"
+  },
+  {
+    "src": "/images/frontpage/IMG_4414.jpg",
+    "name": "IMG 4414"
+  },
+  {
+    "src": "/images/logos/KAZ.png",
+    "name": "KAZ"
+  },
+  {
+    "src": "/images/logos/PIBO.jpeg",
+    "name": "PIBO"
+  },
+  {
+    "src": "/images/logos/franklin-electric.png",
+    "name": "franklin electric"
+  },
+  {
+    "src": "/images/logos/ja-solar.svg",
+    "name": "ja solar"
+  },
+  {
+    "src": "/images/logos/keypower.png",
+    "name": "keypower"
+  },
+  {
+    "src": "/images/logos/kstar.png",
+    "name": "kstar"
+  },
+  {
+    "src": "/images/logos/micno.png",
+    "name": "micno"
+  },
+  {
+    "src": "/images/logos/shiyuan.png",
+    "name": "shiyuan"
+  },
+  {
+    "src": "/images/misc/storefront.jpg",
+    "name": "storefront"
+  },
+  {
+    "src": "/images/products/data-center.png",
+    "name": "data center"
+  },
+  {
+    "src": "/images/products/generator-kp-bd20p.jpg",
+    "name": "generator kp bd20p"
+  },
+  {
+    "src": "/images/products/generator-large.jpg",
+    "name": "generator large"
+  },
+  {
+    "src": "/images/products/kstar-6kva-tower.png",
+    "name": "kstar 6kva tower"
+  },
+  {
+    "src": "/images/products/kstar-cooling.png",
+    "name": "kstar cooling"
+  },
+  {
+    "src": "/images/products/kstar-hh6ks-allinone.png",
+    "name": "kstar hh6ks allinone"
+  },
+  {
+    "src": "/images/products/kstar-hybrid-inverter.png",
+    "name": "kstar hybrid inverter"
+  },
+  {
+    "src": "/images/products/lithium-battery.jpg",
+    "name": "lithium battery"
+  },
+  {
+    "src": "/images/products/pump.png",
+    "name": "pump"
+  },
+  {
+    "src": "/images/products/ro-drinking.jpeg",
+    "name": "ro drinking"
+  },
+  {
+    "src": "/images/products/solar-panel.jpg",
+    "name": "solar panel"
+  },
+  {
+    "src": "/images/products/steel-casings.png",
+    "name": "steel casings"
+  },
+  {
+    "src": "/images/scepto-logo.png",
+    "name": "scepto logo"
+  },
+  {
+    "name": "Pibo control panel",
+    "src": "/images/products/pibo-control-panel.png"
+  },
+  {
+    "name": "Earthing rod with clamp (profile)",
+    "src": "/images/accessories/earthing-rod.png"
+  }
+]
