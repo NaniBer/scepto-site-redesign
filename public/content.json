@@ -924,5 +924,16 @@
       "name": "PV Surge Protector",
       "img": "/images/accessories/surge-protection.jpg"
     }
+  ],
+  "news": [
+    {
+      "slug": "scepto-on-ebs-tv",
+      "title": "Scepto's UPS and inverters featured on EBS TV",
+      "date": "",
+      "img": "/images/frontpage/IMG_3943.jpg",
+      "summary": "EBS TV's Sunday programme visited Scepto to look at the KSTAR UPS systems and inverters we supply across Ethiopia.",
+      "body": "EBS TV's Sunday programme featured Scepto Import PLC and the KSTAR UPS systems and hybrid inverters we supply, install and support across Ethiopia.\n\nWatch the full segment below.",
+      "video": "https://www.youtube.com/watch?v=AQLMv_EcZZM"
+    }
   ]
 }

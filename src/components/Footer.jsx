@@ -5,14 +5,14 @@ import { buildCategories } from "../data/catalogue.js";
 import { SITE_IMAGE_DEFAULTS } from "../data/site-images.js";
 
 export default function Footer() {
-  const { contact: CONTACT, blurb: BLURB, images, products, domains } = useContent();
-  const categories = buildCategories(products, domains);
+  const { contact: CONTACT, blurb: BLURB, images, products } = useContent();
+  const categories = buildCategories(products);
   const year = new Date().getFullYear();
   return (
     <footer className="bg-deep">
       <div className="shell py-14 md:py-16 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 border-t border-line/60">
         <div className="md:col-span-4">
-          <img src={images?.logo || SITE_IMAGE_DEFAULTS.logo} alt="Scepto Import PLC" className="h-10 w-auto max-w-48 object-contain" />
+          <img src={images?.logo || SITE_IMAGE_DEFAULTS.logoOnDark} alt="Scepto Import PLC" className="h-10 w-auto max-w-48 object-contain" />
           <p className="text-sm font-light text-mist leading-relaxed max-w-sm mt-5">{BLURB}</p>
           <div className="flex items-center gap-2.5 mt-6">
             {SOCIALS.map((s) => (

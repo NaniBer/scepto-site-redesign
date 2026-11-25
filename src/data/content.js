@@ -5,6 +5,7 @@ export const NAV = [
   { label: "About", to: "/about" },
   { label: "Products", to: "/products" },
   { label: "Projects", to: "/projects" },
+  { label: "News", to: "/news" },
   { label: "Contact", to: "/contact" },
 ];
 

@@ -16,7 +16,7 @@ export default function CategoriesGrid({ categories }) {
             View all products <span className="btn-arrow">→</span>
           </Link>
         </div>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 mt-12">
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 mt-12">
           {categories.map((category, i) => (
             <li key={category.id}>
               <Reveal delay={i * 90} className="h-full">

@@ -97,3 +97,20 @@
 - Partner logos trimmed to their artwork (same files, same names); keypower.png recolored from white to navy for the white background. Hero photos rotated into public/images/hero/.
 - Production Redis still holds the old heroSlides: sync (docs/content-sync-notes.txt) or edit slides in /admin to show the new hero. Not applied, not deployed.
 - Palette aligned to the logo artwork (sampled from scepto-logo.png): yellow #F9B018, blue #1359A4. Navy backgrounds are now blue navy (#0B2545 family) instead of near-black; off-brand bright blue #2f80ff removed. Official client colour codes were not supplied; swap the tokens at the top of src/index.css if they differ.
+
+## Client round 2: About, Products and Contact navigation
+
+- Header: quick contact bar (phone, email, WhatsApp) above the nav; hover mega-menus for About (with an Industries We Power flyout) and Products (categories with live product preview). Mobile drawer lists the same links.
+- Products now use six categories (Water Pumps, UPS, Solar Products, Water Filters, Generators, Other Products). Mapping lives in `src/data/catalogue.js` (`CATEGORY_BY_PRODUCT`); a product can override it with a `category` field in the admin. Old `/products/<domain>/<slug>` URLs redirect.
+- About sub-pages under `/about/*`: industries (+ one page per sector), organizations (logos only), how-we-work, brands, departments. Mission, vision and values copy is a draft in `src/data/aboutContent.js` and needs client approval.
+- Organization logos: drop image files into `src/assets/clients/` named after the client (e.g. `iom.png` or `commercial-bank-of-ethiopia.png`); clients without a file show their name as a text tile.
+- Contact: phone field added, contact details with icons, inquiry/quotation/partnership cards that pre-fill the form, map of the office. The form still only simulates sending; it needs an email backend before launch.
+
+## 2026-11-25 — Client comment round 3 and production redeploy
+- Heading swaps: "Why choose Scepto" and "Product lines" are now the main headings (centered product lines); small labels removed from Partners, Industries, How We Work, Departments and Projects; "Request a quote today" made bigger/bolder with a smaller CTA title.
+- Product rail numbering removed. Brands We Represent removed from Projects and About (page deleted; /about/brands redirects to /about). Organizations We Serve removed from the Projects page.
+- About: mission/vision/values now before the video; new banner photo via a separate `aboutHero` image setting (admin: "About page banner photo", default IMG_3943).
+- Projects: cards simplified to photo, client, title and 2-line summary (Reveal + hover animations kept). Project photos are showroom/product placeholders picked by equipment type until real project photos are supplied (`img` on a project overrides).
+- New News page (/news, /news/:slug) with an admin News tab. Starter item (EBS TV feature) has no date and needs client confirmation. Live Redis has no `news` key yet, so the seed in public/content.json is shown until the client saves from the News tab.
+- Organization logos: 9 of 25 added in src/assets/clients/ (IOM, CUAMM, NBE, CBE, Awash, Sidama, Debub Global, Bunna, Addis Ababa). Others still need files from the client; logo use needs client OK.
+- Production deployment: https://scepto-site-49zdvl3qc-nazrawit-berhanus-projects.vercel.app, aliased to https://scepto-site.vercel.app. User requested the redeploy. Seven tests and build passed; live routes, News page and organization logos verified. No production content was changed.

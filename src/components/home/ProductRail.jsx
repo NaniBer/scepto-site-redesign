@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SectionHead from "../SectionHead";
-import { productPath } from "../../data/catalogue.js";
+import { CATEGORIES, categoryIdFor, productPath } from "../../data/catalogue.js";
 
-export default function ProductRail({ products: PRODUCTS, domains: DOMAINS }) {
-  const domainLabel = (id) => DOMAINS.find((d) => d.id === id)?.label;
+export default function ProductRail({ products: PRODUCTS }) {
+  const categoryLabel = (product) => CATEGORIES.find((c) => c.id === categoryIdFor(product))?.label;
   const ref = useRef(null);
   const hoverRef = useRef(false);
   const interactRef = useRef(false);
@@ -58,7 +58,7 @@ export default function ProductRail({ products: PRODUCTS, domains: DOMAINS }) {
     <>
       <section className="bg-paper text-inklight pt-12 md:pt-16 pb-4">
         <div className="shell">
-          <SectionHead tone="light" eyebrow="Product lines" title="Browse what we supply" />
+          <SectionHead tone="light" eyebrow="Browse what we supply" title="Product lines" align="center" />
         </div>
       </section>
       <section className="bg-paper text-inklight pb-8 md:pb-10 overflow-x-clip">
@@ -97,12 +97,6 @@ export default function ProductRail({ products: PRODUCTS, domains: DOMAINS }) {
                   to={productPath(p)}
                   className="group w-[240px] md:w-[280px] shrink-0 panel-light relative overflow-hidden"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="absolute -top-4 -right-1 font-display font-bold leading-none text-inklight/[0.06] text-[4.5rem] select-none z-10"
-                  >
-                    {p.num}
-                  </span>
                   <div className="zoom aspect-square relative">
                     <img
                       src={p.img}
@@ -113,7 +107,7 @@ export default function ProductRail({ products: PRODUCTS, domains: DOMAINS }) {
                   </div>
                   <div className="p-4 pt-2.5 border-t border-linelight">
                     <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-mistlight/70">
-                      {domainLabel(p.domain)}
+                      {categoryLabel(p)}
                     </p>
                     <h3 className="font-display font-semibold text-base text-inklight mt-1.5 tracking-tight group-hover:text-arc transition-colors">
                       {p.title}

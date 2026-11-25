@@ -1,17 +1,14 @@
 import SectionHead from "../SectionHead";
 import { SITE_IMAGE_DEFAULTS } from "../../data/site-images.js";
 
-export default function DepartmentsSection({ departments, images }) {
+export default function DepartmentsSection({ departments, images, head = true }) {
   return (
     <section className="bg-bg text-ink py-12 md:py-16 relative overflow-hidden">
       <div className="shell">
-        <SectionHead
-          eyebrow="04 — Organization"
-          title="Departments"
-        />
-        <div className="mt-10 lg:hidden">
+        {head && <SectionHead title="Departments" />}
+        <div className={`${head ? "mt-10" : ""} lg:hidden`}>
           <img
-            src={images?.logo || SITE_IMAGE_DEFAULTS.logo}
+            src={images?.logo || SITE_IMAGE_DEFAULTS.logoOnDark}
             alt="Scepto Import PLC"
             className="w-40 h-auto mx-auto mb-8"
           />
@@ -28,7 +25,7 @@ export default function DepartmentsSection({ departments, images }) {
             ))}
           </ol>
         </div>
-        <div className="mt-12 hidden lg:flex items-center justify-center">
+        <div className={`${head ? "mt-12" : ""} hidden lg:flex items-center justify-center`}>
             <div className="relative w-full max-w-[680px] aspect-square">
               <div
                 className="absolute inset-[8%] rounded-full"

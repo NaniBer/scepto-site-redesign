@@ -7,7 +7,7 @@ import ProductGallery from "../components/products/ProductGallery";
 import ProductSpecs from "../components/products/ProductSpecs";
 import RelatedProducts from "../components/products/RelatedProducts";
 import Reveal from "../components/Reveal";
-import { buildCategories, productModel, productSlug } from "../data/catalogue.js";
+import { buildCategories, productModel, productPath, productSlug } from "../data/catalogue.js";
 import { useContent } from "../data/ContentContext";
 
 function splitSpec(text) {
@@ -18,8 +18,8 @@ function splitSpec(text) {
 
 export default function ProductDetail() {
   const { category: categoryId, slug } = useParams();
-  const { products, domains, contact } = useContent();
-  const categories = buildCategories(products, domains);
+  const { products, contact } = useContent();
+  const categories = buildCategories(products);
   const category = categories.find((item) => item.id === categoryId);
   const product = category?.items.find((item) => productSlug(item) === slug);
 
@@ -27,8 +27,11 @@ export default function ProductDetail() {
     if (product) document.title = `${product.title} — Scepto Import PLC`;
   }, [product]);
 
-  if (!category) return <Navigate to="/products" replace />;
-  if (!product) return <Navigate to={`/products/${category.id}`} replace />;
+  if (!product) {
+    const moved = products.find((item) => productSlug(item) === slug);
+    if (moved) return <Navigate to={productPath(moved)} replace />;
+    return <Navigate to={category ? `/products/${category.id}` : "/products"} replace />;
+  }
 
   const images = [product.img, ...(product.gallery || [])].filter(Boolean);
   const specs = (product.tags || []).filter((tag) => tag.trim()).map(splitSpec);

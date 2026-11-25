@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback, useContext } from "react";
 import ImageField, { ImageEditingContext } from "../components/admin/ImageField.jsx";
 import { SITE_IMAGE_DEFAULTS } from "../data/site-images.js";
 import { useUpdateContent } from "../data/ContentContext.jsx";
+import contentData from "../../public/content.json";
 
 const TABS = [
   { id: "contact", label: "Contact" },
@@ -10,6 +11,7 @@ const TABS = [
   { id: "products", label: "Products" },
   { id: "accessories", label: "Accessories" },
   { id: "images", label: "Website images" },
+  { id: "news", label: "News" },
   { id: "departments", label: "Departments" },
   { id: "sectors", label: "Sectors" },
   { id: "general", label: "General" },
@@ -220,9 +222,10 @@ export default function Admin() {
         {tab === "contact" && <ContactEditor data={data.contact} onChange={(v) => update("contact", v)} />}
         {tab === "stats" && <ArrayEditor data={data.stats} onChange={(v) => update("stats", v)} fields={["num", "prefix", "suffix", "label"]} labels={["Number", "Prefix", "Suffix", "Label"]} title="Stats" />}
         {tab === "partners" && <ArrayEditor data={data.partners} onChange={(v) => update("partners", v)} fields={["name", "logo", "desc", "origin", "status", "featured"]} labels={["Name", "Logo", "Description", "Origin", "Status", "Featured"]} title="Partners" />}
-        {tab === "products" && <ArrayEditor data={data.products} onChange={(v) => update("products", v)} fields={["num", "domain", "title", "brand", "model", "subtitle", "desc", "tags", "img", "featured"]} labels={["Number", "Domain", "Title", "Brand", "Model / range (shown on cards)", "Subtitle", "Description", "Technical specs (one per line; use Label: value for a table)", "Image", "Featured"]} title="Products" />}
+        {tab === "products" && <ArrayEditor data={data.products} onChange={(v) => update("products", v)} fields={["num", "domain", "category", "title", "brand", "model", "subtitle", "desc", "tags", "img", "featured"]} labels={["Number", "Domain", "Category (water-pumps, ups, solar, water-filters, generators or other; leave blank to auto-assign)", "Title", "Brand", "Model / range (shown on cards)", "Subtitle", "Description", "Technical specs (one per line; use Label: value for a table)", "Image", "Featured"]} title="Products" />}
         {tab === "accessories" && <ArrayEditor data={data.accessories || []} onChange={(v) => update("accessories", v)} fields={["name", "img"]} labels={["Name", "Image"]} title="Accessories" />}
         {tab === "images" && <WebsiteImages data={data} onChange={update} />}
+        {tab === "news" && <ArrayEditor data={Array.isArray(data.news) ? data.news : contentData.news || []} onChange={(v) => update("news", v)} fields={["title", "date", "img", "summary", "body", "video", "link", "slug"]} labels={["Headline", "Date", "Image", "Short summary (shown on the news list)", "Full story (leave a blank line between paragraphs)", "YouTube link (optional)", "External article link (optional)", "Web address (optional; made from the headline if blank)"]} title="News" />}
         {tab === "departments" && <ArrayEditor data={data.departments} onChange={(v) => update("departments", v)} fields={["num", "name", "desc"]} labels={["Number", "Name", "Description"]} title="Departments" />}
         {tab === "sectors" && <ArrayEditor data={data.sectors} onChange={(v) => update("sectors", v)} fields={["sector", "desc", "tag"]} labels={["Sector", "Description", "Tag"]} title="Sectors" />}
         {tab === "general" && <GeneralEditor data={data} onChange={update} />}
@@ -305,13 +308,15 @@ function ArrayEditor({ data, onChange, fields, labels, title, minItems = 0 }) {
             </div>
             <div className="grid sm:grid-cols-2 gap-3">
               {fields.map((f, fi) => (
-                <div key={f} className={f === "desc" || f === "tags" ? "sm:col-span-2" : ""}>
+                <div key={f} className={["desc", "tags", "summary", "body"].includes(f) ? "sm:col-span-2" : ""}>
                   {["img", "logo", "src"].includes(f) ? (
                     <ImageField label={`${item.title || item.name || item.alt || `${title} ${idx + 1}`} ${f === "logo" ? "logo" : "image"}`} value={item[f] || ""} onChange={(value) => setItem(idx, f, value)} logo={f === "logo"} />
                   ) : <>
                   <label htmlFor={`${title}-${idx}-${f}`} className="block text-xs uppercase tracking-[0.1em] text-mist mb-1">{labels[fi]}</label>
                   {f === "tags" ? (
                     <textarea id={`${title}-${idx}-${f}`} disabled={disabled} value={(item.tags || []).join("\n")} onChange={(event) => setItem(idx, f, event.target.value.split("\n"))} className="form-input-dark w-full min-h-28" />
+                  ) : f === "summary" || f === "body" ? (
+                    <textarea id={`${title}-${idx}-${f}`} disabled={disabled} value={item[f] || ""} onChange={(event) => setItem(idx, f, event.target.value)} className={`form-input-dark w-full ${f === "body" ? "min-h-48" : "min-h-20"}`} />
                   ) : f === "featured" ? (
                     <select
                       id={`${title}-${idx}-${f}`}
@@ -327,7 +332,7 @@ function ArrayEditor({ data, onChange, fields, labels, title, minItems = 0 }) {
                     <input
                       id={`${title}-${idx}-${f}`}
                       disabled={disabled}
-                      type="text"
+                      type={f === "date" ? "date" : "text"}
                       value={item[f] || ""}
                       onChange={(e) => setItem(idx, f, e.target.value)}
                       className="form-input-dark w-full"
@@ -352,7 +357,7 @@ function WebsiteImages({ data, onChange }) {
         <h2 className="font-display font-bold text-xl text-ink">Website images</h2>
         <p className="text-sm text-mist mt-2">Choose your images, then save changes to update the website.</p>
         <div className="grid sm:grid-cols-2 gap-8 mt-6">
-          {[["logo", "Company logo"], ["homeShowroom", "Homepage showroom photo"], ["aboutShowroom", "About showroom photo"]].map(([key, label]) => (
+          {[["logo", "Company logo"], ["homeShowroom", "Homepage showroom photo"], ["aboutHero", "About page banner photo"], ["aboutShowroom", "About showroom photo"]].map(([key, label]) => (
             <ImageField key={key} label={label} value={images[key]} onChange={(value) => onChange("images", { ...images, [key]: value })} logo={key === "logo"} />
           ))}
         </div>

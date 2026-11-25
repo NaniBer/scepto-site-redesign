@@ -12,7 +12,6 @@ export default function PartnersCarousel({ partners = [] }) {
         <SectionHead
           tone="light"
           align="center"
-          eyebrow="Partners"
           title="Our trusted partners"
           sub="The manufacturers behind the equipment we supply, install and support."
         />

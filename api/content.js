@@ -1,4 +1,5 @@
 import { Redis } from "@upstash/redis";
+import { bearerToken, passwordMatches } from "../lib/server/password.js";
 
 const KEY = "scepto_content";
 const SEED_FILE = "public/content.json";
@@ -32,22 +33,21 @@ export default async function handler(req, res) {
       }
       return res.status(200).json(data);
     } catch (err) {
-      return res.status(500).json({ error: err.message });
+      return res.status(500).json({ error: "Content storage error" });
     }
   }
 
   if (req.method === "POST") {
-    const auth = req.headers.authorization;
-    if (!auth || !auth.startsWith("Bearer ")) {
+    if (!bearerToken(req)) {
       return res.status(401).json({ error: "Unauthorized" });
     }
-    const token = auth.slice(7);
-    if (!token || token !== process.env.ADMIN_PASSWORD) {
+    if (!passwordMatches(bearerToken(req), process.env.ADMIN_PASSWORD)) {
+      await new Promise((resolve) => setTimeout(resolve, 800));
       return res.status(401).json({ error: "Invalid password" });
     }
 
     const body = req.body;
-    if (!body || typeof body !== "object") {
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
       return res.status(400).json({ error: "Invalid body" });
     }
 
@@ -59,7 +59,7 @@ export default async function handler(req, res) {
       await redis.set(KEY, body);
       return res.status(200).json({ success: true });
     } catch (err) {
-      return res.status(500).json({ error: err.message });
+      return res.status(500).json({ error: "Content storage error" });
     }
   }
 

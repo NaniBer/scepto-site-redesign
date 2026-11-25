@@ -70,13 +70,13 @@ export default function WhyScepto() {
 
         <div>
           <p className="reveal-left text-xs font-semibold uppercase tracking-[0.16em] text-amber-ink">
-            Why choose Scepto
+            We sell it, install it and stand behind it.
           </p>
           <h2
             className="reveal-left font-display font-bold text-[clamp(2rem,4vw,3.1rem)] leading-[1.08] mt-4 text-balance"
             style={{ letterSpacing: "-0.02em", "--d": "100ms" }}
           >
-            We sell it, install it and stand behind it.
+            Why choose Scepto
           </h2>
           <p className="reveal-left text-mistlight font-light leading-relaxed mt-5 max-w-lg" style={{ "--d": "200ms" }}>
             Since {foundedYear || 2013}, Scepto Import PLC has supplied energy, water and electromechanical

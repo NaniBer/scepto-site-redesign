@@ -1,6 +1,4 @@
 import { useEffect } from "react";
-import BrandsSection from "../components/BrandsSection";
-import ClientsSection from "../components/ClientsSection";
 import CtaBand from "../components/CtaBand";
 import PageHero from "../components/PageHero";
 import CapabilitiesGrid from "../components/projects/CapabilitiesGrid";
@@ -9,7 +7,7 @@ import StatsRow from "../components/projects/StatsRow";
 import { useContent } from "../data/ContentContext";
 
 export default function Projects() {
-  const { projects: PROJECTS, clients: CLIENTS, partners: PARTNERS, foundedYear = 2013 } = useContent();
+  const { projects: PROJECTS, foundedYear = 2013 } = useContent();
 
   useEffect(() => {
     document.title = "Projects — Scepto Import PLC";
@@ -28,7 +26,6 @@ export default function Projects() {
   return (
     <>
       <PageHero
-        eyebrow="Projects"
         title={
           <>
             Turnkey power solutions, <span className="text-volt">end to end.</span>
@@ -41,8 +38,6 @@ export default function Projects() {
       {sectors.map((sector, si) => (
         <ProjectSector key={sector.id} sector={sector} index={si} />
       ))}
-      {CLIENTS && <ClientsSection clients={CLIENTS} />}
-      <BrandsSection partners={PARTNERS} />
       <CtaBand />
     </>
   );

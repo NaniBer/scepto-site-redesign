@@ -9,8 +9,8 @@ import { useContent } from "../data/ContentContext";
 
 export default function ProductCategory() {
   const { category: categoryId } = useParams();
-  const { products, domains } = useContent();
-  const categories = buildCategories(products, domains);
+  const { products } = useContent();
+  const categories = buildCategories(products);
   const category = categories.find((item) => item.id === categoryId);
 
   useEffect(() => {

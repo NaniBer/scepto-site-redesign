@@ -9,8 +9,8 @@ import { buildCategories, productsForBrand } from "../data/catalogue.js";
 import { useContent } from "../data/ContentContext";
 
 export default function Products() {
-  const { products: PRODUCTS, domains: DOMAINS, accessories = [] } = useContent();
-  const categories = buildCategories(PRODUCTS, DOMAINS);
+  const { products: PRODUCTS, accessories = [] } = useContent();
+  const categories = buildCategories(PRODUCTS);
   const [params] = useSearchParams();
   const brand = (params.get("brand") || "").trim();
   const brandProducts = brand ? productsForBrand(PRODUCTS, brand) : null;

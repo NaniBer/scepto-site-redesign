@@ -1,8 +1,10 @@
 import { useState } from "react";
 import Magnetic from "../Magnetic";
+import { TOPICS } from "./ContactReasons";
 import Reveal from "../Reveal";
 
-const EMPTY = { name: "", email: "", subject: "", message: "", website: "" };
+const EMPTY = { name: "", email: "", phone: "", subject: "", message: "", website: "" };
+const PHONE_RE = /^\+?[\d\s()-]{7,20}$/;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -24,9 +26,12 @@ function Field({ id, label, error, children }) {
   );
 }
 
-export default function ContactForm({ contact: CONTACT, quoteFor }) {
+export default function ContactForm({ contact: CONTACT, quoteFor, topic }) {
+  const preset = TOPICS[topic];
   const [form, setForm] = useState(() =>
-    quoteFor
+    preset
+      ? { ...EMPTY, subject: preset.subject, message: preset.message }
+      : quoteFor
       ? {
           ...EMPTY,
           subject: `Quote request: ${quoteFor}`,
@@ -56,6 +61,8 @@ export default function ContactForm({ contact: CONTACT, quoteFor }) {
     if (!values.email.trim()) errs.email = "Email address is required";
     else if (!EMAIL_RE.test(values.email.trim()))
       errs.email = "Please enter a valid email address";
+    if (values.phone.trim() && !PHONE_RE.test(values.phone.trim()))
+      errs.phone = "Please enter a valid phone number";
     if (!values.subject.trim()) errs.subject = "Subject is required";
     else if (values.subject.trim().length > 200)
       errs.subject = "Subject must be 200 characters or fewer";
@@ -84,7 +91,7 @@ export default function ContactForm({ contact: CONTACT, quoteFor }) {
   const sending = status === "sending";
 
   return (
-    <Reveal className="lg:col-span-7">
+    <Reveal>
       <div className="card-dark p-6 md:p-10">
         <h2 className="font-display font-bold text-2xl text-ink">
           Request a quote
@@ -143,6 +150,24 @@ export default function ContactForm({ contact: CONTACT, quoteFor }) {
             </Field>
           </div>
           <div className="mt-5">
+            <Field id="phone" label="Phone number" error={errors.phone}>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                value={form.phone}
+                onChange={handleChange}
+                placeholder="+251 9XX XX XX XX"
+                className={inputClass}
+                style={{
+                  borderColor: errors.phone
+                    ? "#f87171"
+                    : "var(--color-line)",
+                }}
+              />
+            </Field>
+          </div>
+          <div className="mt-5">
             <Field id="subject" label="Subject" error={errors.subject}>
               <input
                 id="subject"
@@ -192,7 +217,7 @@ export default function ContactForm({ contact: CONTACT, quoteFor }) {
                 "Message sent"
               ) : (
                 <>
-                  Send message<span className="btn-arrow">→</span>
+                  Submit<span className="btn-arrow">→</span>
                 </>
               )}
             </button>

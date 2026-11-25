@@ -23,7 +23,7 @@ export default function SectionHead({
     >
       {eyebrow && <p className={`reveal-up eyebrow ${mist}`}>{eyebrow}</p>}
       <h2
-        className={`reveal-up font-display font-bold ${ink} ${titleSize} mt-3 text-balance ${
+        className={`reveal-up font-display font-bold ${ink} ${titleSize} ${eyebrow ? "mt-3" : ""} text-balance ${
           align === "center" ? "mx-auto max-w-2xl" : ""
         }`}
         style={{ letterSpacing: "-0.01em", "--d": "90ms" }}

@@ -14,7 +14,7 @@ export default function ShowroomQuote({ contact, images }) {
               loading="lazy"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-t from-bg/95 via-bg/40 to-bg/10"
+              className="absolute inset-0 bg-gradient-to-t from-bg/95 via-bg/80 to-bg/40"
               aria-hidden="true"
             />
             <div className="absolute bottom-0 p-8 md:p-10">

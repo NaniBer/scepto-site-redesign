@@ -92,7 +92,7 @@ export default function HeroSlider({ slides, blurb }) {
       <div className="absolute inset-0 z-[2] bg-gradient-to-r from-deep/95 via-deep/75 to-deep/30 pointer-events-none" />
       <div className="absolute inset-0 z-[2] bg-gradient-to-t from-deep via-transparent to-deep/70 pointer-events-none" />
 
-      <div className="relative z-[3] shell flex-1 flex flex-col justify-center pt-32 pb-36 md:pb-40">
+      <div className="relative z-[3] shell w-full flex-1 flex flex-col justify-center pt-32 pb-36 md:pb-40">
         <div className="max-w-2xl hero-copy" key={slide}>
           <p className="eyebrow text-ink/85">{current.title || current.alt}</p>
           <h1

@@ -1,12 +1,12 @@
 import Reveal from "../Reveal";
 import SectionHead from "../SectionHead";
 
-export default function ProcessSection({ steps }) {
+export default function ProcessSection({ steps, head = true }) {
   return (
     <section className="bg-paper text-inklight border-t border-linelight py-12 md:py-16">
       <div className="shell">
-        <SectionHead tone="light" eyebrow="03 — Process" title="How we work" />
-        <div className="relative mt-12">
+        {head && <SectionHead tone="light" eyebrow="Process" title="How we work" />}
+        <div className={`relative ${head ? "mt-12" : ""}`}>
           <div className="absolute left-6 lg:left-1/2 top-0 bottom-0 w-px bg-linelight lg:-translate-x-1/2" aria-hidden="true" />
           <ol className="space-y-8 lg:space-y-10">
             {steps.map((step, i) => (

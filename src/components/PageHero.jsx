@@ -1,12 +1,18 @@
 import { Link } from "react-router-dom";
 import Reveal from "./Reveal";
 
-export default function PageHero({ crumbs = [], eyebrow, title, lead, children }) {
+export default function PageHero({ crumbs = [], eyebrow, title, lead, image, children }) {
   return (
-    <section className="relative overflow-hidden bg-bg pt-28 md:pt-32 pb-10 md:pb-14">
+    <section className="relative overflow-hidden bg-bg pt-36 md:pt-40 pb-10 md:pb-14">
+      {image && (
+        <>
+          <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-b from-bg/60 via-bg/70 to-bg" aria-hidden="true" />
+        </>
+      )}
       <div className="glow" aria-hidden="true" />
       <div className="hero-grid" aria-hidden="true" />
-      <div className="shell">
+      <div className="shell relative">
         <Reveal>
           {crumbs.length > 0 && (
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-mist mb-6">

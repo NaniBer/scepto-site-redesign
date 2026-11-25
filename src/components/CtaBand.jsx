@@ -14,9 +14,9 @@ export default function CtaBand({
       <span className="orb orb-a" aria-hidden="true" />
       <span className="orb orb-b" aria-hidden="true" />
       <div className="shell relative py-14 md:py-20 text-center flex flex-col items-center">
-        <p className="reveal-up eyebrow text-mist">Request a quote today</p>
+        <p className="reveal-up eyebrow text-sm md:text-base font-bold text-ink">Request a quote today</p>
         <h2
-          className="reveal-up font-display font-bold text-ink leading-[1.08] text-[clamp(2rem,4.6vw,3.4rem)] mt-5 max-w-3xl text-balance"
+          className="reveal-up font-display font-bold text-ink leading-[1.08] text-[clamp(1.6rem,3.4vw,2.5rem)] mt-4 max-w-3xl text-balance"
           style={{ letterSpacing: "-0.02em", "--d": "100ms" }}
         >
           {title}
