@@ -13,7 +13,7 @@ export default function PartnersCarousel({ partners = [] }) {
           tone="light"
           align="center"
           title="Our trusted partners"
-          sub="The manufacturers behind the equipment we supply, install and support."
+          sub={<span className="font-bold">The manufacturers behind the equipment we supply, install and support.</span>}
         />
       </div>
       <div

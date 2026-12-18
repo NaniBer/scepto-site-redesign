@@ -4,7 +4,7 @@ import SectionHead from "../SectionHead";
 // Showroom/product photos used until real project photos are added (set `img` on a project to override).
 const IMAGE_POOLS = {
   solar: ["/images/frontpage/IMG_3948.jpg"],
-  inverter: ["/images/frontpage/IMG_3936.jpg", "/images/products/lithium-battery.jpg", "/images/products/kstar-hh6ks-allinone.png"],
+  inverter: ["/images/frontpage/IMG_3936.jpg", "/images/products/lithium-battery.png", "/images/products/kstar-hh6ks-allinone.png"],
   ups: ["/images/frontpage/IMG_3943.jpg", "/images/frontpage/IMG_3928.jpg", "/images/frontpage/IMG_3930.jpg", "/images/products/kstar-6kva-tower.png"],
 };
 

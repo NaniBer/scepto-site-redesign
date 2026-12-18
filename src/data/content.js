@@ -37,9 +37,9 @@ export const SOCIALS = [
 export const CATEGORIES = [
   { name: "Solar PV Modules", img: "/images/products/solar-panel.jpg" },
   { name: "Hybrid Inverters", img: "/images/products/kstar-hybrid-inverter.png" },
-  { name: "Energy Storage", img: "/images/products/lithium-battery.jpg" },
+  { name: "Energy Storage", img: "/images/products/lithium-battery.png" },
   { name: "UPS Systems", img: "/images/products/kstar-6kva-tower.png" },
-  { name: "Generators", img: "/images/products/generator-kp-bd20p.jpg" },
+  { name: "Generators", img: "/images/products/generator-kp-bd20p.png" },
   { name: "Pumps", img: "/images/products/pump.png" },
   { name: "Precision Cooling", img: "/images/products/kstar-cooling.png" },
   { name: "Water Treatment", img: "/images/products/ro-drinking.jpeg" },

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import SectionHead from "../SectionHead";
 import { CATEGORIES, categoryIdFor, productPath } from "../../data/catalogue.js";
+import useInView from "../useInView";
 
 export default function ProductRail({ products: PRODUCTS }) {
+  const [headRef, headShown] = useInView(0.3);
   const categoryLabel = (product) => CATEGORIES.find((c) => c.id === categoryIdFor(product))?.label;
   const ref = useRef(null);
   const hoverRef = useRef(false);
@@ -58,7 +59,17 @@ export default function ProductRail({ products: PRODUCTS }) {
     <>
       <section className="bg-paper text-inklight pt-12 md:pt-16 pb-4">
         <div className="shell">
-          <SectionHead tone="light" eyebrow="Browse what we supply" title="Product lines" align="center" />
+          <div ref={headRef} className={`text-center ${headShown ? "is-shown" : ""}`}>
+            <h2
+              className="reveal-up font-display font-bold text-inklight text-[clamp(1.75rem,3.4vw,2.6rem)] text-balance mx-auto max-w-2xl"
+              style={{ letterSpacing: "-0.01em" }}
+            >
+              Browse what we supply
+            </h2>
+            <p className="reveal-up eyebrow text-mistlight mt-3" style={{ "--d": "90ms" }}>
+              Product lines
+            </p>
+          </div>
         </div>
       </section>
       <section className="bg-paper text-inklight pb-8 md:pb-10 overflow-x-clip">
